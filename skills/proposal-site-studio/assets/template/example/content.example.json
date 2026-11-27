@@ -1,0 +1,363 @@
+{
+  "_about": "Reference build. Quillfield Orchards, its partners, people, products and figures are all FICTIONAL, invented for this example. Every source link points to example.com. The CTA, credit line and banned terms come from seller.json, not from here. Schema: references/content-schema.md.",
+  "client": {
+    "name": "Quillfield Orchards",
+    "short": "Quillfield",
+    "slug": "quillfield"
+  },
+  "meta": {
+    "title": "Claude at Quillfield | Practical workflows",
+    "description": "A fictional example: practical, supervised ways for Quillfield Orchards teams to put Claude to work, starting with one account review.",
+    "prepared": "November 2026"
+  },
+  "nav": [
+    {"label": "Accounts", "href": "#accounts"},
+    {"label": "Workflows", "href": "#workflows"},
+    {"label": "30-day pilot", "href": "#pilot"}
+  ],
+  "sources": {
+    "about": "https://example.com/quillfield/about",
+    "brindle": "https://example.com/news/brindlemoor-adds-quillfield",
+    "brindle_team": "https://example.com/brindlemoor/team",
+    "hollowell": "https://example.com/hollowell-market/cider",
+    "hollowell_store": "https://example.com/hollowell-market/stores/riverside",
+    "pell": "https://example.com/news/pell-fenwick-partnership",
+    "pell_2024": "https://example.com/news/pell-fenwick-lake-region-2024",
+    "campaign": "https://example.com/quillfield/campaign",
+    "portal": "https://example.com/quillfield/trade-portal"
+  },
+  "hero": {
+    "label": "Prepared for Quillfield Orchards (fictional example)",
+    "title": "Practical ways to put",
+    "title_em": "Claude to work.",
+    "lede": "Approved files in, Claude drafts, an owner reviews. Start with one account review, then measure it.",
+    "buttons": [
+      {"label": "See the workflows", "href": "#workflows"},
+      {"label": "View the 30-day pilot", "href": "#pilot"}
+    ]
+  },
+  "pattern": {
+    "title": "One supervised pattern for every team.",
+    "steps": [
+      {"title": "Approved files", "text": "Only sources the owner has cleared"},
+      {"title": "Claude drafts", "text": "Every figure and claim traceable"},
+      {"title": "Owner reviews", "text": "Nothing leaves the team unchecked", "review": true},
+      {"title": "Reusable workflow", "text": "Kept only if it saves real time"}
+    ]
+  },
+  "context": {
+    "title": "Built around how Quillfield sells.",
+    "body": "A family orchard and cider house sold through regional distributors and grocers. Every workflow here starts from the files your teams already trust.",
+    "portfolio_label": "Quillfield portfolio",
+    "portfolio": ["Quillfield Dry Cider", "Quillfield Rose Cider", "Orchard Reserve", "Fresh apples", "Farm store"],
+    "facts": [
+      {"value": "85", "label": "employees"},
+      {"value": "420", "label": "orchard acres"},
+      {"value": "3", "label": "distributor regions"}
+    ],
+    "source_note": "Fictional figures for this example. {src:about|About Quillfield}"
+  },
+  "accounts": {
+    "title": "Start with one account review.",
+    "lede": "One account owner, five historical examples, one supervised current review. These three fictional accounts show the kind of evidence a real build would cite.",
+    "items": [
+      {
+        "name": "Brindlemoor Beverage, Northern District",
+        "tag": "Recommended first",
+        "summary": "Distribution expansion announced, effective January 1, 2027.",
+        "question": "Who owns Quillfield execution by channel?",
+        "tab": "sales"
+      },
+      {
+        "name": "Hollowell Market, Riverside store",
+        "summary": "Chain-level Quillfield listings found.",
+        "question": "Which listed SKUs are stocked at this store?",
+        "tab": "marketing"
+      },
+      {
+        "name": "Pell and Fenwick Distributing, Lake Region",
+        "summary": "Established partnership since spring 2025.",
+        "question": "Who coordinates Quillfield across the region?",
+        "tab": "operations"
+      }
+    ],
+    "fine": "Fictional example: every company, person and source on this page is invented, and links go to example.com. In a real build this line reads: public-source research prepared <date>; not the client's internal account plan. Contacts are relevant people, not verified decision makers."
+  },
+  "workflows": {
+    "label": "Workflows by team",
+    "title": "Four teams, one way of working.",
+    "fine": "Example sequences to adapt. File-based first: no live system connection, automatic sending or record change is assumed.",
+    "units": [
+      {
+        "key": "sales",
+        "tab": "Sales",
+        "title": "Prepare sharper account reviews.",
+        "standfirst": "Account briefs, agendas and follow-ups drafted from approved files, checked by the account owner.",
+        "flow": "Account review and follow-through",
+        "steps": [
+          {"kind": "input", "title": "Approved account packet", "text": "Results, goals, product sheets, notes"},
+          {"kind": "claude", "title": "Check inputs, reconcile figures", "text": "Gaps are flagged, never filled"},
+          {"kind": "skill", "skill": "/account-brief", "title": "Draft brief, agenda, slide outline", "text": "Every claim points to a source"},
+          {"kind": "review", "title": "Account owner reviews", "text": "Nothing leaves without approval"},
+          {"kind": "claude", "title": "Draft follow-up from real notes", "text": "Left unsent"},
+          {"kind": "output", "title": "Reviewed follow-up", "text": "Effort logged against baseline"}
+        ],
+        "example": {
+          "title": "Brindlemoor Beverage, Northern District",
+          "why": "Brindlemoor announced it will carry Quillfield ciders across the Northern District from January 1, 2027. A recent change gives the review a specific topic. {src:brindle|Announcement}",
+          "blocks": [
+            {
+              "type": "brief",
+              "items": [
+                {"label": "Objective", "text": "Agree Northern District account and SKU priorities and the next three support actions."},
+                {"label": "First question", "text": "Who owns Quillfield execution by channel?"},
+                {"label": "Desired close", "text": "Three actions, a named owner for each and a review date."},
+                {"label": "Boundary", "text": "Do not infer weak execution from an expansion.", "guard": true}
+              ]
+            },
+            {
+              "type": "people",
+              "heading": "People to route through",
+              "note": "fictional people with public-style roles; confirm Quillfield's owner first",
+              "rows": [
+                {"name": "Avery Lindqvist", "role": "Northern District General Manager. {src:brindle_team|Source}", "use": "District-level coordination"},
+                {"name": "Rowan Teague", "role": "VP Supplier Partnerships. {src:brindle_team|Source}", "use": "Supplier planning context"},
+                {"name": "Jules Okafor", "role": "Chief Commercial Officer, quoted in the announcement. {src:brindle|Source}", "use": "Executive context only"}
+              ]
+            },
+            {
+              "type": "letter",
+              "subject": "Quillfield in the Northern District",
+              "body": [
+                "Hi Avery,",
+                "Now that Quillfield is joining your Northern District book, I'd like to set up a short account review.",
+                "Who on your team covers Quillfield in each channel? If you point me to them, I'll bring a short list of priority accounts and the product sheets they need.",
+                "Would sometime in the next few weeks work?"
+              ],
+              "note": "Unsent draft. Quillfield's account owner confirms the relationship and recipient first."
+            }
+          ]
+        },
+        "library": [
+          {"title": "Distributor depletion review", "in": "Comparable exports, metric definitions, SKU mapping", "out": "Reconciled exceptions and review questions", "rule": "Shipments, depletions and retail sales stay distinct"},
+          {"title": "Account preparation and follow-ups", "in": "Approved results, goals, product sheets, real notes", "out": "Account brief, presentation outline, unsent follow-up", "rule": "The account owner approves before use"},
+          {"title": "Territory planning", "in": "Goals, approved assortment, dated store observations", "out": "Evidence-backed visit priorities", "rule": "Zero sales do not prove out of stock"}
+        ]
+      },
+      {
+        "key": "marketing",
+        "tab": "Marketing",
+        "title": "Keep every product claim approved.",
+        "standfirst": "Trade materials and product answers built only from current approved sheets. The brand owner signs off every claim.",
+        "flow": "Trade-marketing materials",
+        "steps": [
+          {"kind": "input", "title": "Brand, batch and channel brief", "text": "Approved assets and current sheets"},
+          {"kind": "claude", "title": "Check brand, SKU, batch, dates", "text": "Conflicts resolved before drafting"},
+          {"kind": "skill", "skill": "/sell-sheet", "title": "Draft source-linked copy", "text": "Sell sheet or talking points"},
+          {"kind": "review", "title": "Brand owner reviews claims", "text": "Facts, batch and version"},
+          {"kind": "team", "title": "Designer applies retailer format", "text": "Approved layout only"},
+          {"kind": "output", "title": "Reviewed materials", "text": "Revisions logged for reuse"}
+        ],
+        "example": {
+          "title": "Hollowell Market, Riverside store",
+          "why": "Hollowell's online cider aisle lists Quillfield Dry and Rose ciders. The Riverside store's beverage manager is listed on the store page, which makes it a concrete starting point. {src:hollowell|Listing}",
+          "blocks": [
+            {
+              "type": "packet",
+              "images": [
+                {"src": "assets/can-dry-cider.png", "alt": "Illustration of a Quillfield Dry Cider can"},
+                {"src": "assets/can-rose-cider.png", "alt": "Illustration of a Quillfield Rose Cider can"}
+              ],
+              "pages": [
+                {"label": "Cover", "text": "Quillfield Dry Cider and Rose Cider, 12 oz cans"},
+                {"label": "Page 1", "text": "Current batch facts and approved tasting notes"},
+                {"label": "Page 2", "text": "Short staff FAQ and food-pairing references"},
+                {"label": "Page 3", "text": "Assortment questions and requested follow-up"}
+              ]
+            },
+            {
+              "type": "brief",
+              "items": [
+                {"label": "Creative source", "text": "Quillfield's \"Picked this morning\" campaign. Sample direction for review: orchard-led photography with restrained type. {src:campaign|Campaign}"},
+                {"label": "Contact route", "text": "Quillfield account owner, then the confirmed distributor counterpart, then Marisol Dunmore, Beverage Manager. {src:hollowell_store|Store page}"},
+                {"label": "Boundary", "text": "A chain listing does not prove local stock or supplier route. Product claims wait for current approved sheets.", "guard": true}
+              ]
+            }
+          ]
+        },
+        "library": [
+          {"title": "Trade materials", "in": "Portal assets, product and batch sheets, retailer brief", "out": "Source-backed sell sheet or talking points", "rule": "Brand owner approves claims and version"},
+          {"title": "Product-information answers", "in": "Approved brand, SKU and batch sheets", "out": "Answers with sources and missing-information flags", "rule": "Never guess a missing fact"},
+          {"title": "Batch and SKU consistency", "in": "Current and earlier sheets and collateral", "out": "A discrepancy register for review", "rule": "No facts carried across batches"}
+        ]
+      },
+      {
+        "key": "operations",
+        "tab": "Operations",
+        "title": "Complete submissions without guessing.",
+        "standfirst": "Retailer and distributor forms filled from approved SKU records. An owner checks market and terms before anything is sent.",
+        "flow": "Retailer and distributor submissions",
+        "steps": [
+          {"kind": "input", "title": "The actual template and SKU records", "text": "The real form, not a guess at it"},
+          {"kind": "claude", "title": "Match each field to the SKU master", "text": "Name, batch, UPC, pack, dimensions"},
+          {"kind": "skill", "skill": "/form-filler", "title": "Populate fields, list what is missing", "text": "Gaps become an exception list"},
+          {"kind": "review", "title": "Owner checks market and terms", "text": "Nothing submitted incomplete"},
+          {"kind": "team", "title": "Authorized team submits", "text": "Claude never submits"},
+          {"kind": "output", "title": "Submission and exception log", "text": "Reused for the next packet"}
+        ],
+        "example": {
+          "title": "Pell and Fenwick Distributing, Lake Region",
+          "why": "An established partnership since spring 2025, so this is account development, not a new-distributor introduction. Any submission starts with a completeness check by channel. {src:pell|Announcement}",
+          "blocks": [
+            {
+              "type": "check",
+              "caption": "Submission completeness check",
+              "note": "Illustrative statuses",
+              "columns": ["Field", "Source", "Status"],
+              "rows": [
+                {"field": "Product name and batch", "source": "Approved product sheet", "status": "Matched", "tone": "ok"},
+                {"field": "UPC, pack and dimensions", "source": "SKU master", "status": "Two fields missing", "tone": "hold"},
+                {"field": "Market eligibility, Lake Region", "source": "Designated owner", "status": "Owner confirms", "tone": "own"},
+                {"field": "Commercial terms", "source": "Designated owner", "status": "Owner confirms", "tone": "own"},
+                {"field": "Anything missing", "source": "Exception list", "status": "Returned, not guessed", "tone": "hold"}
+              ]
+            },
+            {
+              "type": "people",
+              "heading": "People to route through",
+              "note": "fictional candidates; confirm current remit",
+              "rows": [
+                {"name": "Theo Brandt", "role": "Craft Beverage leadership", "use": "Portfolio coordination"},
+                {"name": "Priya Castellan", "role": "Chain Accounts leadership", "use": "Chain-account coordination"},
+                {"name": "Hal Fenwick", "role": "President, quoted in the partnership announcement. {src:pell|Source}", "use": "Executive context"}
+              ]
+            },
+            {
+              "type": "letter",
+              "subject": "Quillfield in the Lake Region",
+              "body": [
+                "Hi Theo,",
+                "Could we take 30 minutes on Quillfield across the Lake Region?",
+                "I'd like to hear which accounts matter most this month, what product information your reps are missing, and any availability questions we should chase down. I'll turn that into materials for those accounts.",
+                "Are you the right person for this, or is someone else closer to the Quillfield portfolio?"
+              ],
+              "note": "Unsent draft. Quillfield's account owner confirms the relationship and recipient first."
+            }
+          ]
+        },
+        "library": [
+          {"title": "Retailer and distributor submissions", "in": "The actual template and approved SKU records", "out": "Populated fields and a missing-information list", "rule": "The owner checks the template before sending"},
+          {"title": "Farm store and cider club support", "in": "Approved policies and anonymized questions", "out": "Reply drafts and handoffs", "rule": "Order claims need authorized current records"},
+          {"title": "Harvest and inventory exceptions", "in": "Dated inventory and allocation exports, thresholds", "out": "An exception list and owner questions", "rule": "No autonomous replenishment"}
+        ]
+      },
+      {
+        "key": "finance",
+        "tab": "Finance",
+        "title": "Reconcile with clear lines.",
+        "standfirst": "Pricing, distributor information and trade spend reconciled for review. People make every approval and posting.",
+        "flow": "Pricing and distributor information",
+        "steps": [
+          {"kind": "input", "title": "Approved price files and rules", "text": "Effective-dated sources only"},
+          {"kind": "team", "title": "Confirm scope and define terms", "text": "Including what territory means"},
+          {"kind": "claude", "title": "Match product, pack, unit, market", "text": "Line by line"},
+          {"kind": "skill", "skill": "/price-check", "title": "Compare lines, keep both values", "text": "Each discrepancy cited"},
+          {"kind": "review", "title": "Authorized reviewer checks", "text": "Owner decides applicability"},
+          {"kind": "output", "title": "Reviewed exception register", "text": "No price or record changes"}
+        ],
+        "example": {
+          "title": "Lake Region: two announcements, one territory",
+          "why": "A 2024 announcement gives the Lake Region to one distributor. A 2025 announcement later names Pell and Fenwick for the same region. Merging both would produce an outdated territory map.",
+          "blocks": [
+            {
+              "type": "timeline",
+              "items": [
+                {"date": "March 2024", "text": "First announcement covers the Lake Region. {src:pell_2024|Source}"},
+                {"date": "April 2025", "text": "Pell and Fenwick partnership names the Lake Region. {src:pell|Source}"},
+                {"date": "Rule", "text": "Use the later source for research routing. Confirm current agreements before any operational action.", "now": true}
+              ]
+            },
+            {
+              "type": "calc",
+              "title": "Pricing exception, ready for review",
+              "note": "Synthetic figures, not Quillfield prices",
+              "cells": [
+                {"label": "Approved", "value": "40 x $36 = $1,440"},
+                {"label": "Invoiced", "value": "40 x $38 = $1,520"},
+                {"label": "Difference", "value": "$80 above reference", "diff": true}
+              ],
+              "question_label": "Review question:",
+              "question": "is there an approved adjustment or a mismatched effective date? Hold for the commercial owner. No credit, no price change."
+            },
+            {
+              "type": "brief",
+              "items": [
+                {"label": "First test", "text": "One distributor, two comparable periods and an approved SKU and unit mapping."},
+                {"label": "Open question", "text": "Confirm what \"territory\" means in each agreement and its approved source before testing.", "guard": true}
+              ]
+            }
+          ]
+        },
+        "library": [
+          {"title": "Distributor pricing and territories", "in": "Effective-dated price lists, pack sizes, distributor records", "out": "Cited references and discrepancies", "rule": "People decide applicability, not Claude"},
+          {"title": "Trade-spend reconciliation", "in": "Approved terms and actuals", "out": "An exception register", "rule": "Planned, accrued and paid stay separate"},
+          {"title": "Deductions and receivables", "in": "Invoice, remittance and credit exports", "out": "Matched and unresolved deductions", "rule": "No postings, credit approvals or write-offs"}
+        ]
+      }
+    ]
+  },
+  "pilot": {
+    "title": "A 30-day pilot, measured honestly.",
+    "lede": "Measure preparation plus review time, not generation speed. Week 4 ends with an owner decision.",
+    "weeks": [
+      {"label": "Week 1", "title": "Set up", "text": "Confirm users, permitted files, reference packs and a time baseline.", "out": "One approved workflow, five test packets"},
+      {"label": "Week 2", "title": "Test history", "text": "Run five historical examples. Reconcile every figure.", "out": "Scored outputs, corrections, revised instructions"},
+      {"label": "Week 3", "title": "Supervise live work", "text": "One current account review with the owner in the loop.", "out": "Repeatable brief, presentation and follow-up"},
+      {"label": "Week 4", "title": "Decide", "text": "Continue, revise or pause, based on the measured result.", "out": "Next: depletion analysis or trade marketing"}
+    ],
+    "accept_title": "The pilot passes when",
+    "criteria": [
+      {"text": "Every reported figure reconciles."},
+      {"text": "Product facts and material claims have sources."},
+      {"text": "No invented commitments or explanations."},
+      {"text": "At least four of five packets need only minor edits."},
+      {"text": "Target: 30% lower total preparation and review time.", "note": "A test target, not a forecast."}
+    ],
+    "accept_caption": "No account data yet? Start with five approved product sheets and ten known questions instead."
+  },
+  "systems": {
+    "title": "What we know about Quillfield's systems.",
+    "lede": "Fictional inventory for this example. The first pilots need none of these connected: approved file uploads come first.",
+    "items": [
+      {"name": "Trade portal", "status": "public", "text": "Approved brand assets, sell sheets and product information. The source for trade materials and product answers. {src:portal|Portal}"},
+      {"name": "Farm store and cider club platform", "status": "public", "text": "Online store and club orders. No live connection assumed; customer-specific status comes from authorized records only."},
+      {"name": "Payroll and HR provider", "status": "public", "text": "Public careers page. Outside the first pilots."},
+      {"name": "Claude workspace", "status": "confirmed", "text": "Team plan in place per the client's notes. Connectors are added per workflow, after the file-based pilot."},
+      {"name": "CRM, ERP, depletion reporting, pricing", "status": "not_established", "text": "Website technology does not reveal them; confirm the source application and test access before any connection."}
+    ]
+  },
+  "ready": {
+    "title": "Five decisions before day one.",
+    "decisions": [
+      "Which recurring deliverable is the first pilot?",
+      "Which Claude plan, workspace and features do participants have?",
+      "Which files may be used, and who owns their accuracy?",
+      "What does \"territory\" mean in the pricing workflow?",
+      "Who approves output, and what result justifies wider use?"
+    ],
+    "setup_title": "Choose the simplest setup",
+    "setup": [
+      {"need": "One analysis, draft or deck", "answer": "Claude with approved uploaded files"},
+      {"need": "Work across several files or apps", "answer": "Cowork, scoped to one folder or connector"},
+      {"need": "A task you repeat", "answer": "Saved instructions and templates; a skill once results are consistent"},
+      {"need": "Custom software or integrations", "answer": "Evaluated after the file-based pilot proves the need"}
+    ]
+  },
+  "close": {
+    "title": "Pick the first account. We'll set up the pilot.",
+    "body": "We configure the first workflow, test it on real examples with the owner, train the team and hand it over with the measured result."
+  },
+  "footer": {
+    "note": "Fictional example. Quillfield Orchards and everyone named here are invented; images are illustrations."
+  }
+}

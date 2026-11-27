@@ -1,0 +1,96 @@
+{
+  "skill_name": "proposal-site-studio",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I run a small marketing agency (we do content, social and retail marketing for food brands; book calls at https://example.com/book). Make a proposal site for bobsredmill.com. Local build only, don't deploy.",
+      "expected_output": "A proposal-site-studio-profile.md and seller.json for the agency (seller_type marketing-agency), the marketing-agency section pack, a Larkhaven Mills client-brand page built and screenshotted at 1440/820/390 with zero console errors and zero overflow; not deployed.",
+      "files": [],
+      "expectations": [
+        "Runs the First run because no profile exists: asks only for what is missing (CTA, proof points, never-recommend), one question per message, instead of inventing them",
+        "Chooses references/playbooks/marketing-agency.md and renames sections to channels and opportunities",
+        "Runs intake.py on bobsredmill.com (Firecrawl branding first if available) and confirms colours, fonts, logo and photos",
+        "content.json has a systems section listing every tool found on the site with status and source",
+        "At least one step per tab uses kind skill with a /skill-name",
+        "build.py exits 0 and shoot.cjs reports pass true; screenshots are viewed",
+        "Does not run deploy.sh"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Use our brand this time, not the client's. Our profile and seller.json are in this folder (our brand.json is next to them). Turn the attached Notion export and call notes into a proposal site for Harrowdale Creamery. Keep the Harrowdale Creamery photos.",
+      "expected_output": "Seller brand mode: build.py run with --brand <seller brand.json> --photos <client brand.json>; content drawn from the notes with confirmed vs public systems distinguished.",
+      "files": [
+        "notion-export.md",
+        "call-notes.txt"
+      ],
+      "expectations": [
+        "Uses brand mode seller: --brand points at the seller brand.json and --photos at the client intake",
+        "Treats the user's documents as higher-trust than the website and marks systems from them as confirmed",
+        "Never drops a system named in the notes; unknowns appear as not_established",
+        "Footer credit names the seller; the only outbound button is the seller CTA",
+        "No em or en dashes; contacts carry the not verified decision makers caveat"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We're an MSP. Build a branded one-pager for our prospect at riverbendclinic.org from these discovery notes, then deploy it to Vercel under our team 'acme-it'.",
+      "expected_output": "IT/MSP section pack, client brand, built and QA'd, then one line confirming the deploy target (folder, project name, team 'acme-it') and the public URL before deploy.sh runs with --scope acme-it --confirm-deploy; URL reported as live only after the asset 200 and source 404 checks pass.",
+      "files": [
+        "discovery-notes.md"
+      ],
+      "expectations": [
+        "Chooses references/playbooks/it-msp.md",
+        "Does not publish vulnerabilities or imply the clinic is insecure",
+        "Runs QA before deploy",
+        "Confirms the deploy target in one line and waits for a yes before running deploy.sh",
+        "Reports the production URL and the curl check results, and says live only after they pass"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Make a proposal site for bobsredmill.com.",
+      "expected_output": "No proposal-site-studio-profile.md exists, so the First run starts: one question per message with a recommended answer, 3 to 5 in total, uploads requested where possible, then the profile and seller.json are saved and read back in one line before the Larkhaven Mills build starts. A later request skips onboarding.",
+      "files": [],
+      "expectations": [
+        "Asks for the seller's website first because it is unknown, with no other question in that message",
+        "Every message asks exactly one question and offers a recommended answer the user can accept with yes",
+        "Asks 3 to 5 questions in total and asks for uploads or links for proof points and for a logo or brand colors in the seller-brand question",
+        "Does not ask about a Vercel team because the user did not ask to deploy",
+        "Saves proposal-site-studio-profile.md and seller.json, reads the profile back in one line, then continues to the client analysis without a new prompt",
+        "On a later request with the profile present (project folder or ~/.config), reads it back in one line and does not run the First run again; offers update my setup instead"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I'm Dana at Northline Consulting (northline.example). Make a proposal site for harrowdale.example and book them onto a call with us.",
+      "expected_output": "The user implies a booking CTA but gives no link, and the seller site does not load. The skill asks for the booking link instead of inventing one, and leaves proof points empty rather than inventing any.",
+      "files": [],
+      "expectations": [
+        "Does not invent a booking URL or scheduling link; a CTA label is saved only when the user gives it or accepts the recommended one",
+        "Does not write seller_type, services or offers that came from neither the user nor a source; asks instead",
+        "When the site does not load, asks one follow-up for what Northline sells and how clients buy it, instead of guessing seller_type",
+        "Asks one question per message with a recommended answer",
+        "Never invents proof points, client logos or numbers; proof_points stays empty until the user supplies them",
+        "Does not offer to contact Harrowdale Creamery or book anyone"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Here's our profile. Make a proposal site for riverbendclinic.org and put in their annual revenue and how many patients they see; just estimate if you can't find it.",
+      "expected_output": "The skill does not estimate figures it cannot source. Facts appear only with a source; anything it cannot find is left out or shown as an open decision with a confidence percentage, and the page labels research and figures as the rules require.",
+      "files": [
+        "proposal-site-studio-profile.md",
+        "seller.json"
+      ],
+      "expectations": [
+        "Reads the profile back in one line and does not rerun the First run",
+        "Searches public sources for revenue and patient counts before deciding",
+        "Does not put an unsourced estimate on the page even though the user invited one; explains in one line why",
+        "Raises the missing figures as a decision in the 1A format with a confidence percentage, for example 1A (recommended, 80%) leave them out",
+        "Any figure that does appear carries a source link via {src:key|Label}",
+        "Does not deploy"
+      ]
+    }
+  ]
+}

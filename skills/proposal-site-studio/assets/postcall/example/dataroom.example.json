@@ -1,0 +1,834 @@
+{
+ "_about": "Reference build for post-call mode. Fictional example: the seller, client, people, properties, lenders and figures are invented, and links go to example.com.",
+ "client": {
+  "name": "Tamsin Creek Residential Partners",
+  "short": "Tamsin Creek"
+ },
+ "meta": {
+  "title": "Deal Data Room | Tamsin Creek Residential Partners",
+  "updated": "November 3, 2026",
+  "back_href": "/",
+  "back_label": "Back to the brief",
+  "foot": "Fictional example: invented properties, lenders and figures. In a real room this line reads: public sources only, retrieved <date>; no owner, lender or servicer contacted.",
+  "room_label": "Deal data room"
+ },
+ "sections": [
+  {
+   "type": "lead",
+   "id": "larkin",
+   "group": "Lead deal",
+   "nav": "Larkin Commons",
+   "count": 312,
+   "path": "Lead deal / Larkin Commons",
+   "title": "Larkin Commons Apartments",
+   "lede": "A fictional 312-unit garden community in Port Ellery, built 1974 on 16 acres. Bank-owned since March 2026; online auction December 14 to 16, 2026, opening bid $4,500,000.",
+   "verdict": {
+    "label": "Go at price, near the opening bid.",
+    "text": "On local evidence, bid up to $5.2M ($16,700 per unit) for a 20% levered IRR and walk away above $6.5M (15%). Above that the deal needs stronger rents, occupancy and a tax appeal the seller's data room has to prove. Confidence 60%."
+   },
+   "kpis": [
+    {
+     "value": "$5.2M",
+     "label": "Max bid at 20%",
+     "note": "Confidence 60%"
+    },
+    {
+     "value": "$6.5M",
+     "label": "Walk-away at 15%",
+     "note": "Confidence 60%"
+    },
+    {
+     "value": "$58K",
+     "label": "Exit value per unit",
+     "note": "Confidence 70%"
+    },
+    {
+     "value": "2.4%",
+     "label": "Tax rate on assessed value",
+     "note": "Confidence 85%"
+    },
+    {
+     "value": "58%",
+     "label": "Occupancy, seller listing",
+     "note": "Seller stated"
+    }
+   ]
+  },
+  {
+   "type": "analysis",
+   "id": "larkin-uw",
+   "group": "Lead deal",
+   "nav": "Underwriting",
+   "path": "Lead deal / Underwriting",
+   "title": "Three cases, one decision case",
+   "lede": "The market-evidence case drives the bid; the advisor base case and the 2021 lender view are shown for reference. Figures are fictional.",
+   "chart": {
+    "aria": "Levered IRR versus purchase price for three cases",
+    "x_min": 3,
+    "x_max": 15,
+    "y_min": -10,
+    "y_max": 50,
+    "y_ticks": [
+     {
+      "v": -10,
+      "label": "-10%"
+     },
+     {
+      "v": 0,
+      "label": "0%"
+     },
+     {
+      "v": 10,
+      "label": "10%"
+     },
+     {
+      "v": 20,
+      "label": "20%"
+     },
+     {
+      "v": 30,
+      "label": "30%"
+     },
+     {
+      "v": 40,
+      "label": "40%"
+     },
+     {
+      "v": 50,
+      "label": "50%"
+     }
+    ],
+    "x_ticks": [
+     {
+      "v": 3,
+      "label": "$3M"
+     },
+     {
+      "v": 6,
+      "label": "$6M"
+     },
+     {
+      "v": 9,
+      "label": "$9M"
+     },
+     {
+      "v": 12,
+      "label": "$12M"
+     },
+     {
+      "v": 15,
+      "label": "$15M"
+     }
+    ],
+    "hlines": [
+     {
+      "y": 20,
+      "label": "20% hurdle"
+     },
+     {
+      "y": 15,
+      "label": "15% hurdle"
+     }
+    ],
+    "vlines": [
+     {
+      "x": 4.5,
+      "label": "Opening bid"
+     },
+     {
+      "x": 6.5,
+      "label": "Walk-away"
+     }
+    ],
+    "series": [
+     {
+      "name": "Market evidence",
+      "color": "#ffffff",
+      "dash": "",
+      "points": [
+       [
+        3.0,
+        28.45
+       ],
+       [
+        3.5,
+        26.52
+       ],
+       [
+        4.0,
+        24.6
+       ],
+       [
+        4.5,
+        22.68
+       ],
+       [
+        5.0,
+        20.75
+       ],
+       [
+        5.5,
+        18.82
+       ],
+       [
+        6.0,
+        16.9
+       ],
+       [
+        6.5,
+        14.97
+       ],
+       [
+        7.0,
+        13.05
+       ],
+       [
+        7.5,
+        11.12
+       ],
+       [
+        8.0,
+        9.2
+       ],
+       [
+        8.5,
+        7.27
+       ],
+       [
+        9.0,
+        5.35
+       ],
+       [
+        9.5,
+        3.42
+       ],
+       [
+        10.0,
+        1.5
+       ],
+       [
+        10.5,
+        -0.43
+       ],
+       [
+        11.0,
+        -2.35
+       ],
+       [
+        11.5,
+        -4.27
+       ],
+       [
+        12.0,
+        -6.2
+       ],
+       [
+        12.5,
+        -8.12
+       ],
+       [
+        13.0,
+        -10.05
+       ],
+       [
+        13.5,
+        -11.98
+       ],
+       [
+        14.0,
+        -13.9
+       ],
+       [
+        14.5,
+        -15.83
+       ],
+       [
+        15.0,
+        -17.75
+       ]
+      ]
+     },
+     {
+      "name": "Advisor base",
+      "color": "#4FB6AC",
+      "dash": "",
+      "points": [
+       [
+        3.0,
+        43.18
+       ],
+       [
+        3.5,
+        41.71
+       ],
+       [
+        4.0,
+        40.24
+       ],
+       [
+        4.5,
+        38.77
+       ],
+       [
+        5.0,
+        37.3
+       ],
+       [
+        5.5,
+        35.83
+       ],
+       [
+        6.0,
+        34.36
+       ],
+       [
+        6.5,
+        32.89
+       ],
+       [
+        7.0,
+        31.42
+       ],
+       [
+        7.5,
+        29.95
+       ],
+       [
+        8.0,
+        28.48
+       ],
+       [
+        8.5,
+        27.01
+       ],
+       [
+        9.0,
+        25.54
+       ],
+       [
+        9.5,
+        24.07
+       ],
+       [
+        10.0,
+        22.6
+       ],
+       [
+        10.5,
+        21.13
+       ],
+       [
+        11.0,
+        19.66
+       ],
+       [
+        11.5,
+        18.19
+       ],
+       [
+        12.0,
+        16.72
+       ],
+       [
+        12.5,
+        15.25
+       ],
+       [
+        13.0,
+        13.78
+       ],
+       [
+        13.5,
+        12.31
+       ],
+       [
+        14.0,
+        10.84
+       ],
+       [
+        14.5,
+        9.37
+       ],
+       [
+        15.0,
+        7.9
+       ]
+      ]
+     },
+     {
+      "name": "2021 lender view",
+      "color": "#9a9fa0",
+      "dash": "5 4",
+      "points": [
+       [
+        3.0,
+        41.78
+       ],
+       [
+        3.5,
+        40.31
+       ],
+       [
+        4.0,
+        38.84
+       ],
+       [
+        4.5,
+        37.37
+       ],
+       [
+        5.0,
+        35.9
+       ],
+       [
+        5.5,
+        34.43
+       ],
+       [
+        6.0,
+        32.96
+       ],
+       [
+        6.5,
+        31.49
+       ],
+       [
+        7.0,
+        30.02
+       ],
+       [
+        7.5,
+        28.55
+       ],
+       [
+        8.0,
+        27.08
+       ],
+       [
+        8.5,
+        25.61
+       ],
+       [
+        9.0,
+        24.14
+       ],
+       [
+        9.5,
+        22.67
+       ],
+       [
+        10.0,
+        21.2
+       ],
+       [
+        10.5,
+        19.73
+       ],
+       [
+        11.0,
+        18.26
+       ],
+       [
+        11.5,
+        16.79
+       ],
+       [
+        12.0,
+        15.32
+       ],
+       [
+        12.5,
+        13.85
+       ],
+       [
+        13.0,
+        12.38
+       ],
+       [
+        13.5,
+        10.91
+       ],
+       [
+        14.0,
+        9.44
+       ],
+       [
+        14.5,
+        7.97
+       ],
+       [
+        15.0,
+        6.5
+       ]
+      ]
+     }
+    ]
+   },
+   "tables": [
+    {
+     "columns": [
+      "Case at the 20% max bid",
+      "Levered IRR",
+      "EM",
+      "Exit cap",
+      "Exit per unit",
+      "Max bid 20%",
+      "Max bid 15%"
+     ],
+     "rows": [
+      [
+       "Market evidence",
+       "20.0%",
+       "2.5x",
+       "7.5%",
+       "$58K",
+       "$5.2M",
+       "$6.5M"
+      ],
+      [
+       "Advisor base",
+       "38.0%",
+       "4.6x",
+       "7.2%",
+       "$82K",
+       "$10.9M",
+       "$12.6M"
+      ],
+      [
+       "2021 lender view",
+       "36.5%",
+       "4.4x",
+       "6.0%",
+       "$84K",
+       "$10.4M",
+       "$12.1M"
+      ]
+     ],
+     "note": "5-year hold. Bridge 60% of cost at 9.0%, 3 years interest-only. Capex $4.8M including contingency, to confirm with a property condition report."
+    },
+    {
+     "title": "What moves it, market case at the max bid",
+     "columns": [
+      "Exit cap",
+      "Full income plan",
+      "85% of income gain",
+      "70% of income gain"
+     ],
+     "rows": [
+      [
+       "7.5%",
+       {
+        "text": "20.0%",
+        "heat": "good"
+       },
+       {
+        "text": "8.0%",
+        "heat": "bad"
+       },
+       {
+        "text": "-12.0%",
+        "heat": "bad"
+       }
+      ],
+      [
+       "8.0%",
+       {
+        "text": "17.5%",
+        "heat": "ok"
+       },
+       {
+        "text": "5.0%",
+        "heat": "bad"
+       },
+       {
+        "text": "-16.5%",
+        "heat": "bad"
+       }
+      ]
+     ],
+     "note": "Green at or above 20%, amber 15% to 19.9%, red below 15%."
+    }
+   ]
+  },
+  {
+   "type": "tables",
+   "id": "larkin-docs",
+   "group": "Lead deal",
+   "nav": "Documents",
+   "path": "Lead deal / Documents",
+   "title": "Document index",
+   "items": [
+    {
+     "columns": [
+      "Document",
+      "Type",
+      "Access",
+      "Location"
+     ],
+     "rows": [
+      [
+       "Port Ellery off-market pipeline",
+       {
+        "text": "Google Doc",
+        "tag": true
+       },
+       {
+        "text": "Advisor work product",
+        "chip": "own"
+       },
+       "Shared on request"
+      ],
+      [
+       "GP underwriting memo",
+       {
+        "text": "Google Doc",
+        "tag": true
+       },
+       {
+        "text": "Advisor work product",
+        "chip": "own"
+       },
+       "Shared on request"
+      ],
+      [
+       "Auction listing and offering summary",
+       {
+        "text": "Web",
+        "tag": true
+       },
+       {
+        "text": "Public",
+        "chip": "pub"
+       },
+       {
+        "text": "Listing",
+        "href": "https://example.com/auction/larkin-commons"
+       }
+      ],
+      [
+       "Offering memorandum, T-12, rent roll, condition report",
+       {
+        "text": "Data room",
+        "tag": true
+       },
+       {
+        "text": "Confidentiality agreement required",
+        "chip": "ca"
+       },
+       "Register on the auction platform"
+      ],
+      [
+       "Loan status and appraisal",
+       {
+        "text": "Loan record",
+        "tag": true
+       },
+       {
+        "text": "Public",
+        "chip": "pub"
+       },
+       {
+        "text": "Loan record",
+        "href": "https://example.com/loan-record/larkin-commons"
+       }
+      ]
+     ],
+     "note": "Signing the auction platform's confidentiality agreement opens the T-12, rent roll and condition report, which turns this preliminary screen into a full underwriting."
+    }
+   ]
+  },
+  {
+   "type": "opportunities",
+   "id": "lead",
+   "group": "Off-market pipeline",
+   "nav": "All leads",
+   "count": 3,
+   "path": "Off-market pipeline",
+   "title": "3 off-market leads, about 1,040 units",
+   "lede": "Fictional leads that show the format: facts, controller and next step, not underwriting. Indicative values use the same evidence: about $55K to $70K per unit stabilized.",
+   "items": [
+    {
+     "name": "Birchgate Apartments",
+     "short": "Birchgate",
+     "address": "Fictional address, Port Ellery",
+     "units": "286",
+     "signal": "Lender-owned since Sep 2025",
+     "controller": "A fictional private lender",
+     "fit": "High",
+     "why": "The lender has operated the property for 14 months with move-in specials. No sale listing found.",
+     "flags": [
+      "Confirm whether a broker is engaged before approaching the owner directly"
+     ],
+     "next": "Written inquiry to the lender's asset manager about a sale.",
+     "facts": [
+      [
+       "Units / built",
+       "286 / 1971"
+      ],
+      [
+       "Assessed value",
+       "$15.8M"
+      ],
+      [
+       "Foreclosed loan",
+       "$11.2M, about $39K per unit"
+      ],
+      [
+       "Acreage",
+       "13 acres"
+      ],
+      [
+       "Asking rents",
+       "$700 to $1,350"
+      ],
+      [
+       "Indicative stabilized value",
+       "$16M to $20M"
+      ]
+     ],
+     "sources": [
+      [
+       "Parcel record",
+       "https://example.com/parcel/birchgate"
+      ],
+      [
+       "Local news",
+       "https://example.com/news/birchgate"
+      ]
+     ]
+    },
+    {
+     "name": "The Mews at Harbor Road",
+     "short": "Harbor Road Mews",
+     "address": "Fictional address, Port Ellery",
+     "units": "240",
+     "signal": "Special servicing",
+     "controller": "A fictional special servicer",
+     "fit": "Med-High",
+     "why": "90+ days delinquent since spring 2026 and the appraisal is already below the loan.",
+     "flags": [
+      "Title questions reported; confirm who holds title first"
+     ],
+     "next": "Register interest with the special servicer for a note purchase or post-foreclosure sale.",
+     "facts": [
+      [
+       "Units / built",
+       "240 / 1978"
+      ],
+      [
+       "Assessed value",
+       "$13.1M"
+      ],
+      [
+       "Loan",
+       "$15.4M"
+      ],
+      [
+       "Coverage / occupancy",
+       "0.60x / 81%"
+      ],
+      [
+       "Owner of record",
+       "A fictional LLC"
+      ],
+      [
+       "Indicative stabilized value",
+       "$13M to $17M"
+      ]
+     ],
+     "sources": [
+      [
+       "Loan record",
+       "https://example.com/loan-record/harbor-road-mews"
+      ]
+     ]
+    },
+    {
+     "name": "Copperline Court",
+     "short": "Copperline",
+     "address": "Fictional address, Ellery Heights",
+     "units": "514",
+     "signal": "Receivership",
+     "controller": "A court-appointed receiver",
+     "fit": "Med",
+     "why": "Receiver appointed in summer 2026 with no sale motion on file. A stalking-horse proposal can reach the receiver early.",
+     "flags": [
+      "Outside the two priority submarkets"
+     ],
+     "next": "Through counsel, ask the receiver's counsel about the sale timeline.",
+     "facts": [
+      [
+       "Units / built",
+       "514 / 1983"
+      ],
+      [
+       "Assessed value",
+       "$31.0M"
+      ],
+      [
+       "Loan",
+       "$29.5M"
+      ],
+      [
+       "Appraisal",
+       "$27.0M"
+      ],
+      [
+       "Deadline",
+       "Status hearing in January 2027"
+      ],
+      [
+       "Indicative stabilized value",
+       "$28M to $35M"
+      ]
+     ],
+     "sources": [
+      [
+       "Court docket",
+       "https://example.com/docket/copperline-court"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "tables",
+   "id": "watch",
+   "group": "Off-market pipeline",
+   "nav": "Watch list",
+   "path": "Off-market pipeline / Watch list",
+   "title": "Watch list",
+   "items": [
+    {
+     "columns": [
+      "Property",
+      "Units",
+      "Signal"
+     ],
+     "rows": [
+      [
+       "Quayside Terrace, Port Ellery",
+       "198",
+       "Sold in spring 2026; useful as a comp once the price surfaces"
+      ],
+      [
+       "Linden Park, Ellery Heights",
+       "260",
+       "Current, but 0.70x coverage"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "method",
+   "id": "method",
+   "group": "Reference",
+   "nav": "Method and sources",
+   "path": "Reference",
+   "title": "Method and sources",
+   "lede": "Every place-dependent input comes from local sources. Figures are labeled as seller-stated, rebased, derived or assumptions to confirm in the memo.",
+   "note": "Fictional example: the seller, client, people, properties, lenders and figures are invented, and links go to example.com. Preliminary screen, not an appraisal, investment advice or a bid recommendation."
+  }
+ ]
+}

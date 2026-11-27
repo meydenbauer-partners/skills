@@ -1,0 +1,23 @@
+{
+  "_about": "Client brand for the reference build. Quillfield Orchards is a FICTIONAL company invented for this example; its logo and photos are simple original illustrations made for this repo. Paths are relative to this file (a project folder holding assets/). No font files are bundled, so the page uses system fonts; intake.py self-hosts real web fonts for a real client.",
+  "name": "Quillfield Orchards",
+  "url": "https://example.com",
+  "logo": "assets/quillfield-logo.png",
+  "mark": "assets/quillfield-mark.png",
+  "colors": {
+    "primary": "#2f4a3a", "primary_dark": "#1f3328", "accent": "#c0793a", "accent_ink": "#8a5222",
+    "paper": "#ffffff", "mist": "#f3f5f1", "line": "#dde3dc", "line_2": "#c9d2c8", "ink": "#1c2820", "muted": "#56635a", "letter": "#f8f9f6",
+    "dark": "#1f3328", "dark_2": "#29402f", "dark_ink": "#eef2ec", "dark_soft": "#b9c7bc", "dark_accent": "#e0a467"
+  },
+  "fonts": {
+    "display": {"family": "Georgia", "fallback": "'Times New Roman',serif", "source": "system serif (no font files bundled)"},
+    "body": {"family": "Helvetica Neue", "fallback": "Arial,system-ui,-apple-system,'Segoe UI',sans-serif", "source": "system sans (no font files bundled)"}
+  },
+  "photos": {
+    "hero": {"src": "assets/orchard-rows.jpg", "alt": "Illustration of orchard rows on rolling hills at sunrise", "position": "50% 60%"},
+    "context": {"src": "assets/cider-house.jpg", "alt": "Illustration of a red cider house between orchard rows"},
+    "lead": {"src": "assets/orchard-leaves.jpg", "alt": "Illustration of apple leaves and fruit"},
+    "accept": {"src": "assets/tasting-flight.jpg", "alt": "Illustration of a four-glass cider tasting flight"},
+    "close": {"src": "assets/packing-shed.jpg", "alt": "Illustration of stacked apple crates in a packing shed"}
+  }
+}

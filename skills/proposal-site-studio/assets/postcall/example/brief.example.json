@@ -1,0 +1,493 @@
+{
+ "_about": "Reference build for post-call mode. Fictional example: the seller, client, people, properties, lenders and figures are invented, and links go to example.com. Seller in this example: Ashby Pike Advisory (fictional). City: Port Ellery (fictional).",
+ "client": {
+  "name": "Tamsin Creek Residential Partners",
+  "short": "Tamsin Creek"
+ },
+ "meta": {
+  "title": "Post-call brief | Tamsin Creek Residential Partners",
+  "label": "Post-call brief, November 2026"
+ },
+ "client_band": {
+  "text": "Findings for Tamsin Creek Residential Partners, a fictional client used as the reference example. Fictional example: the seller, client, people, properties, lenders and figures are invented, and links go to example.com."
+ },
+ "hero": {
+  "kicker": "A post-call playbook from Ashby Pike Advisory",
+  "title": "Own the handoff between owner and operator.",
+  "intro": "Tamsin Creek is moving its portfolio from its in-house manager, Quarry Lane Management, to a third-party manager, Silverfen Residential. This playbook covers how owners usually handle their side of a change like this: the plan, the reporting, the vendors, and the lender and investor obligations.",
+  "byline": [
+   "Prepared for Jordan Pell, Ana Ruiz and Sam Ito",
+   "November 3, 2026. A resource guide, not a proposal."
+  ],
+  "teaser": {
+   "label": "Open the deal data room",
+   "sub": "Port Ellery underwriting and 3 off-market leads",
+   "href": "#start"
+  }
+ },
+ "recap": {
+  "title": "What we covered on November 3.",
+  "people": [
+   {
+    "name": "Morgan Hale",
+    "role": "Managing Partner, Ashby Pike Advisory"
+   },
+   {
+    "name": "Jordan Pell",
+    "role": "Principal, Tamsin Creek Residential Partners"
+   }
+  ],
+  "points": [
+   {
+    "title": "Silverfen starts next month.",
+    "text": "The portfolio moves from Quarry Lane to Silverfen Residential on the first of the month. This quarter goes to the transition and getting occupancy back above 92%."
+   },
+   {
+    "title": "Buying is paused.",
+    "text": "No new acquisitions until the refinance on two assets closes. You expect to look at deals again in the spring, sooner if the right one shows up."
+   },
+   {
+    "title": "AI underwriting has to show its work.",
+    "text": "Ana and Sam already build strong models, so the value is in seeing every input. Every number in the data room below is sourced for that reason."
+   },
+   {
+    "title": "Pricing is still resetting.",
+    "text": "Your view: the same asset trades about 10% lower a year from now."
+   },
+   {
+    "title": "Your deal screener.",
+    "text": "You built a screener for distressed assets in the region. You offered to share a test login."
+   }
+  ],
+  "next": "Morgan sends this page. Jordan sends the screener login. Jordan calls back to pick up where we left off."
+ },
+ "paths": {
+  "room": {
+   "href": "/dataroom",
+   "title": "Deal data room",
+   "url_label": "example-brief.vercel.app/dataroom",
+   "text": "The Port Ellery underwriting with every input sourced, three off-market leads across about 1,040 units, a document index and a watch list.",
+   "stats": [
+    {
+     "value": "$5.2M",
+     "label": "max bid at 20%"
+    },
+    {
+     "value": "3",
+     "label": "off-market leads"
+    },
+    {
+     "value": "$6.5M",
+     "label": "walk-away at 15%"
+    }
+   ]
+  },
+  "cards": [
+   {
+    "href": "#deal",
+    "hot": true,
+    "tag": "Auction December 14 to 16",
+    "title": "A Port Ellery deal worth a look",
+    "text": "Larkin Commons, 312 units near two Tamsin Creek communities. Opening bid $4.5M.",
+    "cta": "See the deal"
+   },
+   {
+    "href": "#mandate",
+    "tag": "For the Silverfen integration",
+    "title": "The handoff playbook",
+    "text": "A 90-day plan, the platform map, four decisions for the handoff and the monthly rhythm after it.",
+    "cta": "Read the playbook"
+   }
+  ],
+  "jump": [
+   {
+    "label": "Call recap",
+    "href": "#call"
+   },
+   {
+    "label": "Port Ellery deal",
+    "href": "#deal"
+   },
+   {
+    "label": "Underwriting",
+    "href": "#underwriting"
+   },
+   {
+    "label": "Owner's side",
+    "href": "#mandate"
+   },
+   {
+    "label": "Portfolio",
+    "href": "#portfolio"
+   },
+   {
+    "label": "Checkpoints",
+    "href": "#checkpoints"
+   },
+   {
+    "label": "Team",
+    "href": "#team"
+   },
+   {
+    "label": "Data room",
+    "href": "/dataroom"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "type": "deal",
+   "id": "deal",
+   "theme": "client",
+   "title": "A Port Ellery deal worth a look.",
+   "lead": "This one runs ahead of your spring timeline, so treat it as a look, not a pitch. We screened Port Ellery for bank-owned, foreclosure and withdrawn listings that fit how Tamsin Creek buys: 1970s and 1980s garden product, 150 to 400 units, below replacement cost, near existing assets. One stands out, two miles from Alder Row and Fernhill. The data room adds the full underwriting and three off-market leads.",
+   "status": "Bank-owned. Online auction, December 14 to 16, 2026",
+   "name": "Larkin Commons Apartments",
+   "address": "Fictional address, Port Ellery. 312 units, built 1974, renovated 2017, 16 acres.",
+   "facts": [
+    [
+     "Occupancy",
+     "58% per the seller listing. Submarket is about 93%."
+    ],
+    [
+     "Starting bid",
+     "$4.5M ($14.4K per unit). This is where bidding opens, not a value."
+    ],
+    [
+     "Lender position",
+     "$19.0M loan balance. Lender took title in March 2026."
+    ],
+    [
+     "Latest appraisal",
+     "$20.5M in May 2026 ($65.7K per unit), down from $28.0M in 2021"
+    ],
+    [
+     "2021 underwriting",
+     "$1.6M NOI at 86% occupancy, 50% expense ratio"
+    ]
+   ],
+   "value": {
+    "label": "Port Ellery underwriting, preliminary",
+    "headline": "Bid up to about $5.2M; walk away above $6.5M",
+    "math": "About $16.7K per unit for a 20% levered IRR on local market evidence, and $20.8K per unit at 15%. Taxes run about 2.4% of assessed value, insurance $1,200 to $1,400 per unit plus flood, and lease-up debt costs about 9%. Stabilized exit about $58K per unit. The 2021 NOI was earned with 2021 taxes and insurance, so it overstates value today."
+   },
+   "cols": [
+    {
+     "title": "Why it fits",
+     "items": [
+      "Two miles from Alder Row and Fernhill, so oversight and renovation crews could be shared.",
+      "A lender selling a foreclosed asset, priced well under replacement cost.",
+      "Family floor plans averaging 950 SF and washer and dryer connections in most units."
+     ]
+    },
+    {
+     "title": "What to check first",
+     "items": [
+      "Four in ten units are vacant and the appraiser projects 20 months to stabilize.",
+      "Roof damage, water-damaged units and parking repairs.",
+      "Part of the site is in a flood zone, so flood insurance is required.",
+      "Title confirmation and the auction platform fee."
+     ]
+    },
+    {
+     "title": "Timing",
+     "text": [
+      "Bidding closes before your planned return to buying in the spring. Above about $6.5M it only works if the data room proves stronger rents, occupancy and a successful tax appeal."
+     ]
+    }
+   ],
+   "links": [
+    {
+     "href": "https://example.com/auction/larkin-commons",
+     "primary": true,
+     "tag": "Auction listing",
+     "title": "Larkin Commons on the auction platform",
+     "cta": "Open the listing"
+    },
+    {
+     "href": "https://example.com/loan-record/larkin-commons",
+     "tag": "Loan record",
+     "title": "Servicer status, appraisal and 2021 underwriting",
+     "cta": "Open the loan record"
+    }
+   ],
+   "more": {
+    "title": "Also on the watchlist",
+    "sub": "Two more Port Ellery leads, lower confidence",
+    "table": {
+     "columns": [
+      "Property",
+      "Status",
+      "Units",
+      "Built"
+     ],
+     "rows": [
+      [
+       "Birchgate Apartments, Port Ellery",
+       "Lender-owned since September 2025. Marketed in spring 2026, current status unclear. 30% occupied.",
+       "286",
+       "1971"
+      ],
+      [
+       "The Mews at Harbor Road",
+       "Marketed all cash. 90% occupied with an average rent of $760.",
+       "240",
+       "1978"
+      ]
+     ]
+    }
+   },
+   "evidence": "Sources: the auction listing (occupancy, unit facts, condition notes), the loan record (loan, appraisal, 2021 NOI) and a recent nearby sale. Rents, the current T-12 and the capex scope sit in the seller's data room and were not reviewed. Fictional example: the seller, client, people, properties, lenders and figures are invented, and links go to example.com. Preliminary screen, not a valuation or bid recommendation.",
+   "cta": {
+    "label": "Open the deal data room",
+    "href": "/dataroom"
+   }
+  },
+  {
+   "type": "cards",
+   "id": "underwriting",
+   "title": "How we underwrite, for when acquisitions restart.",
+   "lead": "Two examples of how the underwriting is done. Source facts, calculations and assumptions stay separate, every figure is traceable, and missing data is marked blocked rather than estimated. Each conclusion carries a confidence level and the fact that would change it. Nothing here replaces Sam's model.",
+   "items": [
+    {
+     "href": "https://example.com/case-study/gp-underwriting-memo",
+     "primary": true,
+     "tag": "Primary example, October 2026",
+     "title": "GP underwriting memo, 84 units",
+     "desc": "An independent rebuild of a sponsor model for a 1970s property. Client name redacted.",
+     "cta": "Open the memo"
+    },
+    {
+     "href": "https://example.com/case-study/pre-bid-screen",
+     "tag": "Public-source screen, September 2026",
+     "title": "Pre-bid screen, 150 units",
+     "desc": "Screened from public sources only. Buyer redacted.",
+     "cta": "Open the screen"
+    }
+   ],
+   "callout": "A useful test: run one deal the partnership has already closed and compare the result against your own numbers."
+  },
+  {
+   "type": "cols",
+   "id": "mandate",
+   "band": {
+    "label": "The handoff playbook",
+    "text": "How owners usually handle their side of a manager change."
+   },
+   "title": "Give the owner's side one clear lead.",
+   "lead": "Since 2016 Tamsin Creek has owned the whole chain: acquisitions, management through its affiliate Quarry Lane, renovations and construction. A third-party manager changes the job.",
+   "cols": [
+    {
+     "title": "Transition and manager oversight",
+     "text": [
+      "Management agreement deliverables, the handoff tracker, open items from Quarry Lane, and a regular review with Silverfen's leadership."
+     ]
+    },
+    {
+     "title": "Asset performance and reporting",
+     "text": [
+      "One monthly owner package per property covering occupancy, delinquency, turns, renovation spend, budget variance and aged exceptions."
+     ]
+    },
+    {
+     "title": "Lenders, investors and follow-through",
+     "text": [
+      "Loan-by-loan obligations for the manager change, investor communication for Jordan's approval, and the open items nobody else owns."
+     ]
+    }
+   ],
+   "callout": "Silverfen runs the properties and Tamsin Creek keeps every decision."
+  },
+  {
+   "type": "table",
+   "id": "portfolio",
+   "theme": "client",
+   "title": "The portfolio as Tamsin Creek lists it.",
+   "lead": "The handoff has to work across every community on the Tamsin Creek website.",
+   "columns": [
+    "Community",
+    "Location",
+    "Units",
+    "Acquired"
+   ],
+   "rows": [
+    [
+     "Alder Row",
+     "Port Ellery",
+     "288",
+     "2021"
+    ],
+    [
+     "Fernhill Commons",
+     "Port Ellery",
+     "344",
+     "2022"
+    ],
+    [
+     "Copper Mill",
+     "Ellery Heights",
+     "216",
+     "2023"
+    ],
+    [
+     "Saltmarsh Flats",
+     "Ellery Heights",
+     "190",
+     "2024"
+    ]
+   ],
+   "note": "Fictional portfolio for the example: twelve listed communities, about 3,100 units."
+  },
+  {
+   "type": "table",
+   "id": "platforms",
+   "theme": "client",
+   "title": "The platform map changed when Silverfen took over.",
+   "lead": "Bridging the two stacks is most of the owner-side work.",
+   "columns": [
+    "Function",
+    "Quarry Lane era",
+    "Silverfen era",
+    "What it means for Tamsin Creek"
+   ],
+   "rows": [
+    [
+     "Property management and accounting",
+     "Legacy property management system",
+     "Silverfen's property management system",
+     "Trailing history lives in the old system and new months in the new one. The owner package has to tie both to one ledger and budget."
+    ],
+    [
+     "Resident portal and online leasing",
+     "Legacy portal",
+     "Silverfen's portal and online leasing",
+     "Residents re-register and payment habits reset. Watch delinquency closely in the first two cycles."
+    ],
+    [
+     "Leasing CRM",
+     "Not confirmed",
+     "Silverfen's leasing CRM",
+     "Lead-to-lease reporting starts fresh. Set a baseline before comparing months."
+    ],
+    [
+     "Investor portal",
+     "Unchanged",
+     "Unchanged",
+     "Investor reporting now needs a monthly feed from the new system, approved before it reaches investors."
+    ],
+    [
+     "Email and records",
+     "Quarry Lane's email tenant",
+     "Silverfen's email tenant",
+     "Vendor threads, leases and work orders sit in Quarry Lane's tenant. Set retention before Quarry Lane steps back."
+    ]
+   ],
+   "note": "Sources: the fictional Tamsin Creek property websites and job postings."
+  },
+  {
+   "type": "accordion",
+   "id": "checkpoints",
+   "theme": "client",
+   "title": "Four decisions to make during the handoff.",
+   "lead": "Each one has a source, a decision and a next step.",
+   "items": [
+    {
+     "title": "The owner reporting package",
+     "sub": "Management agreement and monthly close, for every property",
+     "source": "Quarry Lane reported for an owner that also ran the properties. Silverfen lists accurate and timely financial reporting among its services. The two will not line up on day one.",
+     "decision": "Define the owner package Tamsin Creek needs, the close calendar and who reconciles it. Map Silverfen's output into the views Ana and Sam already use.",
+     "next": "pull the management agreement's reporting terms, agree five to eight metrics per property and set the first month-end review date.",
+     "open": true
+    },
+    {
+     "title": "The Quarry Lane handoff",
+     "sub": "Renovations, vendors, open work and people",
+     "source": "Per Tamsin Creek, Quarry Lane also performed renovations and construction on the portfolio. Those scopes, warranties and vendor relationships do not move to a third-party manager automatically.",
+     "decision": "Decide who now owns renovation scope, open capital projects, vendor contracts and warranty claims.",
+     "next": "one register of Quarry Lane contracts, open work orders and in-flight capex by property, with an owner and a close date for each line."
+    },
+    {
+     "title": "Lender and investor obligations",
+     "sub": "Manager-change requirements, covenants and communication",
+     "source": "Many loan documents require lender notice or approval when the property manager changes, along with ongoing reporting.",
+     "decision": "Confirm requirements loan by loan. Keep investor communication about the change consistent across every entity.",
+     "next": "a loan-by-loan tracker of manager-change requirements, reporting covenants and deadlines, plus one investor update drafted for Jordan's approval."
+    },
+    {
+     "title": "Occupancy through the transition",
+     "sub": "Leasing, delinquency and concessions",
+     "source": "Leasing, collections and resident service are most likely to slip during a manager change, and owner visibility is at its lowest.",
+     "decision": "Separate transition noise from real trend. Track leasing, delinquency and concessions weekly against a pre-transition baseline.",
+     "next": "a weekly watchlist by property for the first 90 days, reviewed with Silverfen's leadership and summarized for the principals."
+    }
+   ],
+   "note": "No Tamsin Creek or Silverfen documents were reviewed."
+  },
+  {
+   "type": "steps",
+   "title": "The monthly rhythm after the handoff.",
+   "items": [
+    {
+     "step": "Baseline",
+     "title": "Fix the starting point",
+     "text": "One pre-transition snapshot per property."
+    },
+    {
+     "step": "Reconcile",
+     "title": "Match the reports",
+     "text": "Tie Silverfen's numbers to the ledger and the budget."
+    },
+    {
+     "step": "Report",
+     "title": "Build the owner package",
+     "text": "Approved numbers go into the monthly package without rekeying."
+    },
+    {
+     "step": "Close",
+     "title": "Close the loop",
+     "text": "Track commitments and deadlines until each one is closed."
+    }
+   ]
+  },
+  {
+   "type": "team",
+   "id": "team",
+   "title": "The team behind the playbook.",
+   "lead": "Two people lead the real estate and operations work.",
+   "people": [
+    {
+     "name": "Morgan Hale",
+     "role": "Managing Partner, strategy and operations",
+     "bio": "Fictional person for this example. Leads client strategy and underwriting reviews."
+    },
+    {
+     "name": "Casey Lund",
+     "role": "Head of Delivery, AI, systems and implementation",
+     "bio": "Fictional person for this example. Builds the reporting and workflow systems."
+    }
+   ]
+  },
+  {
+   "type": "close",
+   "id": "next",
+   "title": "Where to start.",
+   "body": "Start with the Silverfen handoff, a defined reporting package and clear authority.",
+   "buttons": [
+    {
+     "label": "Book a call",
+     "href": "https://example.com/book",
+     "primary": true
+    },
+    {
+     "label": "Open the data room",
+     "href": "/dataroom"
+    }
+   ],
+   "caution": "A resource guide. Not a proposal, an appraisal, legal advice or an investment recommendation."
+  }
+ ],
+ "footer": {
+  "left": "Post-call brief, prepared by Ashby Pike Advisory (fictional)",
+  "right": "Prepared for Tamsin Creek Residential Partners. Not for distribution."
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "_about": "Fictional example seller profile. Create the real one once per seller (see references/seller-profile.md).",
+  "company": "Harbor Lane Studio",
+  "website": "https://example.com",
+  "seller_type": "ai-workflows",
+  "services": ["AI workflow design", "Claude setup and training", "Custom integrations"],
+  "offers": [{"name": "30-day supervised pilot", "summary": "One workflow, tested on real examples, handed over with a measured result."}],
+  "icp": "Owner-led and private-equity-backed companies with 50 to 1,000 employees.",
+  "engagement_model": "Fixed-scope pilot, then optional support.",
+  "proof_points": [],
+  "cta": {"label": "Book a call", "url": "https://example.com/book"},
+  "never_recommend": [],
+  "brand": null,
+  "deploy": {"provider": "vercel", "scope": null, "project_suffix": "-proposal"}
+}

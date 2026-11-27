@@ -1,0 +1,15 @@
+{
+  "_about": "Fictional seller for the post-call example. Create the real one once per seller (see references/seller-profile.md).",
+  "company": "Ashby Pike Advisory",
+  "website": "https://example.com",
+  "seller_type": "consulting-advisory",
+  "services": ["Real estate operations advisory", "Underwriting support", "AI workflow design"],
+  "offers": [{"name": "90-day handoff plan", "summary": "Owner-side reporting, vendor register and lender tracker for a manager change."}],
+  "icp": "Owner-operators of multifamily portfolios with 1,000 to 10,000 units.",
+  "engagement_model": "Fixed-scope plan, then optional monthly support.",
+  "proof_points": [],
+  "cta": {"label": "Book a call", "url": "https://example.com/book"},
+  "never_recommend": [],
+  "brand": null,
+  "deploy": {"provider": "vercel", "scope": null, "project_suffix": "-brief"}
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta_title}}</title>
+<meta name="description" content="{{meta_description}}">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="{{theme_color}}">
+{{favicon}}
+<script>document.documentElement.classList.add('js')</script>
+{{preloads}}
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>{{css}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="{{client_name}}, back to top">{{logo}}</a>
+    <nav aria-label="Page sections">{{nav_links}}</nav>
+    {{cta_small}}
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="label rise" style="--d:0">{{hero_label}}</p>
+      <h1 class="rise" style="--d:1">{{hero_title}} <em>{{hero_title_em}}</em></h1>
+      <p class="lede rise" style="--d:2">{{hero_lede}}</p>
+      <div class="ctas rise" style="--d:3">{{hero_buttons}}</div>
+    </div>
+    <figure class="hero-img rise" style="--d:1">{{hero_img}}</figure>
+  </div>
+</section>
+
+<section class="pattern" aria-labelledby="pattern-h">
+  <div class="wrap">
+    <h2 id="pattern-h">{{pattern_title}}</h2>
+    <ol class="pat" aria-label="The pattern, four steps">
+      <span class="pat-wire" aria-hidden="true"><span class="grape"></span></span>
+      {{pattern_steps}}
+    </ol>
+  </div>
+</section>
+
+<section class="context" aria-labelledby="context-h">
+  <div class="wrap context-in">
+    <figure class="ctx-img reveal">{{context_img}}</figure>
+    <div class="ctx-copy reveal">
+      <h2 id="context-h">{{context_title}}</h2>
+      <p>{{context_body}}</p>
+      {{context_portfolio}}
+      {{context_facts}}
+      {{context_source}}
+    </div>
+  </div>
+</section>
+
+<!--accounts-->
+<section class="accounts" id="accounts" aria-labelledby="accounts-h">
+  <div class="wrap">
+    <h2 id="accounts-h">{{accounts_title}}</h2>
+    <p class="sec-lede">{{accounts_lede}}</p>
+    <div class="acct-grid">{{accounts_cards}}</div>
+    <p class="fine">{{accounts_fine}}</p>
+  </div>
+</section>
+
+<!--/accounts-->
+<section class="cellar" id="workflows" aria-labelledby="workflows-h">
+  <div class="wrap">
+    <p class="label label-dark">{{workflows_label}}</p>
+    <h2 id="workflows-h">{{workflows_title}}</h2>
+    <div class="tabs" role="tablist" aria-label="Teams">{{tabs}}</div>
+    {{panels}}
+    <ul class="legend" aria-label="Legend">{{legend}}</ul>
+    <p class="fine fine-dark">{{workflows_fine}}</p>
+  </div>
+</section>
+
+<!--pilot-->
+<section class="pilot" id="pilot" aria-labelledby="pilot-h">
+  <div class="wrap">
+    <h2 id="pilot-h">{{pilot_title}}</h2>
+    <p class="sec-lede">{{pilot_lede}}</p>
+    <ol class="weeks">{{pilot_weeks}}</ol>
+    <div class="accept">
+      <div class="accept-list reveal">
+        <h3>{{accept_title}}</h3>
+        <ul class="ticks">{{accept_criteria}}</ul>
+      </div>
+      <figure class="accept-img reveal">{{accept_img}}<figcaption>{{accept_caption}}</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!--/pilot-->
+
+<section class="systems" id="systems" aria-labelledby="systems-h">
+  <div class="wrap">
+    <h2 id="systems-h">{{systems_title}}</h2>
+    <p class="sec-lede">{{systems_lede}}</p>
+    <dl class="sys">{{systems_rows}}</dl>
+  </div>
+</section>
+
+<!--ready-->
+<section class="ready" aria-labelledby="ready-h">
+  <div class="wrap ready-in">
+    <div>
+      <h2 id="ready-h">{{ready_title}}</h2>
+      <ol class="decide">{{ready_decisions}}</ol>
+    </div>
+    <div class="setup">
+      <h3>{{setup_title}}</h3>
+      <dl>{{setup_rows}}</dl>
+    </div>
+  </div>
+</section>
+
+<!--/ready-->
+<section class="close" aria-labelledby="close-h">
+  <div class="wrap close-in">
+    <div class="close-copy">
+      <h2 id="close-h">{{close_title}}</h2>
+      <p>{{close_body}}</p>
+      {{cta_big}}
+    </div>
+    <figure class="close-img">{{close_img}}</figure>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    {{footer_logo}}
+    <p>Prepared for {{client_name}} by {{seller_credit}}, {{prepared}}. {{footer_note}}</p>
+  </div>
+</footer>
+<script>{{js}}</script>
+</body>
+</html>
