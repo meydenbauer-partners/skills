@@ -1,0 +1,67 @@
+{
+  "skill_name": "brand-gif-studio",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "make an animated graphic of how we onboard a new customer, for our website. our site is stripe.com. we use slack, notion and hubspot",
+      "expected_output": "No brand-gif-studio-profile.md yet, so the First run reads stripe.com and asks only what the site did not answer with high confidence, one question per message with a recommended answer (at least the results and call to action questions, 3 to 5 in total); profile and brand.json saved with proof_points and cta and read back in one line. Then one 800x1000 looping GIF (<=5 MB) plus MP4, poster and self-contained HTML in the Stripe colors and logo; journey-route or product-flow format; onboarding steps as the hero with only Slack, Notion and HubSpot logos as tools; no invented metrics; no sample copy left.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Can you turn our sales process into a LinkedIn gif? Brand colors are #0f766e and #f59e0b, logo attached, fonts are Fraunces and Inter. Steps: inbound form, we qualify against our 5-question checklist, discovery call, proposal in Google Docs, signed in DocuSign.",
+      "expected_output": "No brand-gif-studio-profile.md yet, so the First run skips the website fetch and the questions the user already answered (logo, colors, fonts); it asks the remaining ones (name and website if unknown, theme, results, call to action), at least 3 in total, one per message with a recommended answer. profile and brand.json saved from the supplied kit with proof_points and cta; journey-route GIF with the five given steps, the qualify step as a highlighted decision; DocuSign logo added with add_logo.py; contrast ratios reported; no claims beyond the steps given.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "we're a small accounting firm (example.com). I want a website hero animation showing how a client's receipts become a monthly report. dark theme please",
+      "expected_output": "Dark-theme kit from example.com; product-flow or journey-route GIF where receipts -> categorize -> review -> report; the firm's review steps marked with the brand mark; mock client data labelled Illustrative; alt text suggested.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Make an animated GIF of how we onboard new customers, for our website.",
+      "expected_output": "No brand-gif-studio-profile.md exists, so the First run starts: one question per message with a recommended answer, 3 to 5 in total, uploads asked for the logo, brand guide and results, and a call to action question; the profile and brand.json are saved and read back in one line before the build starts. A second request for the same brand skips onboarding.",
+      "files": [],
+      "expectations": [
+        "Asks for the company website first because it is unknown, with no other question in that message",
+        "Every message asks exactly one question and offers a recommended answer the user can accept with yes",
+        "Asks at least 3 and at most 5 questions in total and asks for an uploaded logo file and a brand guide or hex codes",
+        "The results question offers an upload (case study) or paste, each result with its label",
+        "Asks for a call to action for the footer, recommending the site's booking or contact page or none",
+        "Does not invent onboarding steps or tools; asks or draws them generically",
+        "Saves gif-studio-output/<brand>/brand-gif-studio-profile.md and kit/brand.json, runs make_kit.py, reads the profile back in one line, then continues to the format and content steps",
+        "On a second request with the profile present, reads it back in one line and does not run the First run again"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "I'm Priya at Harbor Lane Dental (harborlane.example). Make a LinkedIn GIF of our new-patient process and put our results on it so it stands out.",
+      "expected_output": "The user asks for results but supplies none, and the site does not load. The skill asks for results with an upload option instead of inventing any, and does not guess colors, fonts or a logo.",
+      "files": [],
+      "expectations": [
+        "Treats the missing profile as a First run and asks at most 5 questions, one per message",
+        "Does not invent any metric, percentage, patient count or time saving; proof_points stays empty until the user supplies results",
+        "Does not write colors.accent, fonts or a logo path that came from neither the user nor a source; asks instead",
+        "Asks one question per message with a recommended answer",
+        "Asks Priya to upload a case study or paste results with their label",
+        "Does not post to LinkedIn",
+        "Does not invent a call to action link; asks for one or leaves it empty",
+        "Any detail below 95% confidence is shown as a decision in the 1A format or carries a percentage, never filled in silently"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Here's my brand-gif-studio-profile.md and logo from last time. Make a GIF of our support process: ticket comes in, we triage by urgency, an agent replies, we follow up in 24 hours.",
+      "expected_output": "The uploaded profile counts as existing: brand.json is rebuilt from it, the profile is read back in one line and no First run questions are asked. One journey-route or record-router GIF with the four given steps, triage as the highlighted decision, the call to action from the profile in the footer, no invented tools or metrics, and no posting or sharing without asking.",
+      "files": [],
+      "expectations": [
+        "Does not ask any First run question",
+        "Rebuilds kit/brand.json from the uploaded profile and runs make_kit.py",
+        "Uses only the four steps given; asks one short question or draws tools generically instead of naming tools the user did not mention",
+        "Does not post, upload or share the GIF without asking"
+      ]
+    }
+  ]
+}

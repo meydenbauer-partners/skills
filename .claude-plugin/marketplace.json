@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Free Claude skills from MBC",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
@@ -17,6 +17,24 @@
       "skills": [
         "./skills/pre-call-brief",
         "./skills/post-call-brief"
+      ]
+    },
+    {
+      "name": "mbc-creative",
+      "description": "Brand GIF Studio: animated GIFs, MP4s and posters in any company's brand",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/brand-gif-studio"
+      ]
+    },
+    {
+      "name": "mbc-skill-builder",
+      "description": "Skill Standards: write and review skills that ask little and never guess",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/skill-standards"
       ]
     }
   ]

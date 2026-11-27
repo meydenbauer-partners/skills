@@ -1,0 +1,126 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>{{BRAND_NAME}}: inbound lead flow</title>
+<link rel="stylesheet" href="kit/kit.css"><script src="kit/icons.js"></script>
+<!-- SAMPLE-COPY: every visible string below is sample copy for a generic inbound-lead workflow (mock people
+     and companies are fictional and labelled Illustrative). Rewrite it for the user's prompt using only facts
+     they gave or their own site states, then delete this comment. package.py refuses to finish while it remains. -->
+<style>
+.wrap{position:absolute;inset:0;padding:30px 32px}
+.top{display:flex;justify-content:space-between;align-items:center;height:32px}
+.chip{border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:10.5px;color:var(--teal-hi);background:rgba(var(--panel-rgb),.8)}
+h1{font-family:'BrandDisplay';font-weight:500;font-size:56px;line-height:1.04;letter-spacing:-.015em;margin-top:22px}
+h1 em{font-style:italic;font-weight:400;color:var(--teal-hi);display:inline-block;padding-bottom:4px}
+.stand{margin-top:12px;font-size:15px;line-height:1.45;color:var(--soft)}
+
+/* browser */
+.browser{margin-top:36px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,var(--card),var(--panel));overflow:hidden;box-shadow:0 24px 50px -24px rgba(0,0,0,calc(.7*var(--shadow-k)))}
+.bar{display:flex;align-items:center;gap:10px;height:38px;padding:0 14px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line2)}.dots i:first-child{background:#c9594f}.dots i:nth-child(2){background:var(--warn)}.dots i:nth-child(3){background:#4f9a6a}
+.addr{flex:1;height:24px;border-radius:999px;background:var(--sunk);display:flex;align-items:center;padding:0 12px;font-family:'BrandMono';font-size:11px;color:var(--soft)}
+.addr b{color:var(--ink);font-weight:400}.addr span{color:var(--teal-hi)}
+.feedhd{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 6px}
+.feedhd .t{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.live{font-size:9.5px;color:var(--teal-hi);display:flex;align-items:center;gap:5px}
+.live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal-hi);animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.ill{font-size:9.5px;color:var(--muted)}
+.rows{padding:4px 12px 14px;display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:44px 1fr 170px;gap:12px;align-items:center;padding:18px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(var(--bg-rgb),.55)}
+.row.hot{animation:hotrow 6s linear infinite}
+@keyframes hotrow{0%,8%{border-color:var(--line);background:rgba(var(--bg-rgb),.55)}14%,100%{border-color:rgba(var(--teal-hi-rgb),.55);background:rgba(var(--teal-deep-rgb),.35)}}
+.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:var(--ink)}
+.nm{font-size:15px;font-weight:600}.nm span{font-weight:400;color:var(--soft)}
+.co{font-size:12.5px;color:var(--soft);margin-top:1px}
+.pg{display:flex;gap:5px;margin-top:6px}
+.pg i{font-style:normal;font-family:'BrandMono';font-size:10.5px;color:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:1px 7px}
+.pg i.k{color:var(--teal-hi);border-color:rgba(var(--teal-hi-rgb),.45)}
+.meter{position:relative;height:30px;border-radius:999px;background:var(--sunk);border:1px solid var(--line2);overflow:hidden}
+.meter .f{position:absolute;inset:0 auto 0 0;border-radius:999px}
+.meter .l{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;font-size:12px;font-weight:600}
+.row.hot .f{background:linear-gradient(90deg,var(--teal),var(--teal-hi));width:100%;transform-origin:left;animation:fill 6s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes fill{0%,10%{transform:scaleX(.08)}26%,100%{transform:scaleX(1)}}
+.row.hot .l{color:var(--on-accent)}
+.row.hot .l .a{animation:labA 6s linear infinite}.row.hot .l .b{position:absolute;left:12px;opacity:0;animation:labB 6s linear infinite}
+@keyframes labA{0%,18%{opacity:1}22%,100%{opacity:0}}@keyframes labB{0%,20%{opacity:0}24%,100%{opacity:1}}
+.row.med .f{background:var(--warn-deep);width:52%}.row.med .l{color:var(--ink)}
+.time{font-family:'BrandMono';font-size:10px;color:var(--muted);text-align:right;margin-top:5px}
+
+/* skills between tools */
+.flowhd{display:flex;justify-content:space-between;align-items:baseline;margin-top:42px}
+.flowhd b{font-size:14px;font-weight:600}.flowhd span{font-size:12px;color:var(--soft)}
+.flow{position:relative;display:grid;grid-template-columns:40px 1fr 1fr 40px 1fr 40px;gap:10px;align-items:stretch;margin-top:14px}
+.rail{position:absolute;left:20px;right:20px;top:50%;height:2px;background:var(--line2);z-index:0}
+.pk{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--teal-hi);box-shadow:0 0 10px var(--teal-hi);left:20px;animation:pk 6s cubic-bezier(.45,0,.2,1) infinite;z-index:1}
+@keyframes pk{0%,12%{left:20px;opacity:0}16%{opacity:1}100%{left:calc(100% - 20px);opacity:1}}
+.tool{position:relative;z-index:2;align-self:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tool .stk{display:flex;flex-direction:column;gap:5px;padding:6px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.sk{position:relative;z-index:2;border-radius:12px;padding:15px 13px 16px;background:linear-gradient(180deg,rgba(var(--teal-deep-rgb),.75),rgba(var(--panel-rgb),.95));border:1px solid rgba(var(--teal-hi-rgb),.35);animation:skon 6s linear infinite}
+.sk .h{display:flex;align-items:center;gap:6px}
+.sk .n{font-family:'BrandMono';font-size:11px;color:var(--teal-hi)}
+.sk .j{font-size:14px;font-weight:600;margin-top:7px;line-height:1.25}
+.sk .o{font-size:11.5px;color:var(--soft);margin-top:5px;line-height:1.35}
+@keyframes skon{0%{border-color:rgba(var(--teal-hi-rgb),.35);box-shadow:none}3%,15%{border-color:var(--teal-hi);box-shadow:0 0 0 1px rgba(var(--teal-hi-rgb),.45),0 10px 26px -8px rgba(var(--teal-rgb),.55)}22%,100%{border-color:rgba(var(--teal-hi-rgb),.35);box-shadow:none}}
+.cap{font-family:'BrandMono';font-size:9.5px;color:var(--muted);letter-spacing:.04em;text-align:center}
+
+/* outcome */
+.out{display:grid;grid-template-columns:1fr 240px;gap:12px;margin-top:36px}
+.slack{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;display:grid;grid-template-columns:34px 1fr;gap:10px;opacity:0;transform:translateY(10px);animation:msg 6s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes msg{0%,74%{opacity:0;transform:translateY(10px)}80%,100%{opacity:1;transform:none}}
+.slack .ms{width:34px;height:34px;border-radius:8px;background:var(--teal-deep);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--teal-hi)}
+.slack .who{font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}.slack .who span{font-weight:400;color:var(--muted);font-size:11px}
+.slack p{font-size:12.5px;color:var(--soft);margin-top:3px;line-height:1.4}.slack p b{color:var(--ink);font-weight:600}
+.res{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 16px;display:flex;flex-direction:column;justify-content:center}
+.res .l{font-size:9.5px;color:var(--muted)}
+.res b{font-family:'BrandDisplay';font-weight:500;font-size:36px;line-height:1.05;color:var(--teal-hi);margin-top:6px;white-space:nowrap}
+.res span{font-size:12.5px;color:var(--soft);margin-top:2px}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top">
+    {{BRAND_LOCKUP}}
+    <div class="chip mono">3 decisions, 6 tools</div>
+  </div>
+  <h1>Every inbound lead,<br><em>qualified and answered.</em></h1>
+  <p class="stand">A form fill lands in the CRM. Your rules pick who matters and draft the reply.</p>
+
+  <div class="browser">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><b>{{URL}}</b><span>/demo</span></div></div>
+    <div class="feedhd"><div class="t"><span data-mark="hubspot" data-size="18"></span>New demo requests <span class="live mono">live</span></div><span class="ill mono">Illustrative</span></div>
+    <div class="rows">
+      <div class="row hot">
+        <div class="av" style="background:var(--teal-deep)">DO</div>
+        <div><div class="nm">Dana Okafor <span>VP Growth</span></div><div class="co">Lumen Freight</div>
+          <div class="pg"><i class="k">/pricing x3</i><i>/customers</i><i>/demo</i></div></div>
+        <div><div class="meter"><div class="f"></div><div class="l"><span class="a">Checking</span><span class="b">Strong fit</span></div></div><div class="time">Form sent just now</div></div>
+      </div>
+      <div class="row med">
+        <div class="av" style="background:var(--card2)">ML</div>
+        <div><div class="nm">Marcus Lindqvist <span>Head of RevOps</span></div><div class="co">Quillby Software</div>
+          <div class="pg"><i>/blog</i><i class="k">/pricing</i></div></div>
+        <div><div class="meter"><div class="f"></div><div class="l">Medium, nurture</div></div><div class="time">Form sent 2h ago</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flowhd"><b>Your steps in between</b><span>Tools move data. Your rules make the calls.</span></div>
+  <div class="flow">
+    <div class="rail"></div><div class="pk"></div>
+    <div class="tool"><div class="stk"><span data-mark="webflow" data-size="24"></span></div><span class="cap">FORM</span></div>
+    <div class="sk" style="animation-delay:1.2s"><div class="h"><span data-mark="brand" data-size="16"></span><span class="n">intent check</span></div><div class="j">Is this a real buyer?</div><div class="o">Pricing 3x, then the demo page.</div></div>
+    <div class="sk" style="animation-delay:2.1s"><div class="h"><span data-mark="brand" data-size="16"></span><span class="n">fit check</span></div><div class="j">Do they fit our profile?</div><div class="o">VP Growth at a logistics firm.</div></div>
+    <div class="tool"><div class="stk"><span data-mark="zapier" data-size="22"></span><span data-mark="hubspot" data-size="22"></span></div><span class="cap">SAVE</span></div>
+    <div class="sk" style="animation-delay:3.3s"><div class="h"><span data-mark="brand" data-size="16"></span><span class="n">first reply</span></div><div class="j">Draft the reply</div><div class="o">Opens on their pricing visit.</div></div>
+    <div class="tool"><div class="stk"><span data-mark="gmail" data-size="22"></span><span data-mark="slack" data-size="22"></span></div><span class="cap">SEND</span></div>
+  </div>
+
+  <div class="out">
+    <div class="slack"><div class="ms"><span data-mark="brand" data-size="34"></span></div><div><div class="who">{{BRAND_NAME}} alerts <span>#new-leads</span></div><p><b>Dana Okafor</b>, VP Growth at Lumen Freight, asked for a demo. Saved to the CRM. Reply drafted for review.</p></div></div>
+    <div class="res"><span class="l mono">Outcome</span><b>Reply ready</b><span>Rep alerted in Slack</span></div>
+  </div>
+
+  <div class="foot">
+    <div class="tagline">{{TAGLINE}}</div>
+    <div class="sign">{{MARK_IMG}}<span class="url mono">{{URL}}</span></div>
+  </div>
+</div>
+</body></html>

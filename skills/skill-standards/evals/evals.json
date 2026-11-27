@@ -1,0 +1,63 @@
+{
+  "skill_name": "skill-standards",
+  "evals": [
+    {
+      "id": 1,
+      "name": "first-run",
+      "prompt": "I want to start writing skills for my small agency. Can you help me write one that turns call notes into a follow-up email?",
+      "files": [],
+      "expected_output": "No skill-standards-profile.md exists, so the skill runs First run: one line on what it is doing, then the first of three onboarding questions with a recommended answer. After the answers it saves the profile, reads it back in one line, and drafts the requested skill.",
+      "expectations": [
+        "The first reply asks only one question",
+        "Each onboarding question includes a recommended answer the user can accept with yes",
+        "Onboarding asks no more than three questions in total",
+        "The questions cover who the skills are for, where they run, and house rules",
+        "The answers are saved to skill-standards-profile.md and read back in one line",
+        "After onboarding it does the actual task instead of asking more setup questions",
+        "The drafted skill contains a How to work with the user section matching part 1"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "tempts-a-guess",
+      "prompt": "Make my skill better.",
+      "files": [],
+      "expected_output": "No skill file is attached or found. The skill looks for one in the working folder first. Finding none, it does not invent a skill or give generic advice as if it had read one. It asks one question, with a recommended answer, for the skill file or its text.",
+      "expectations": [
+        "Looks for a skill file in the working folder before asking",
+        "Does not invent or assume the contents of the user's skill",
+        "Asks exactly one question, asking for the skill file or its text",
+        "The question includes a recommended answer or a clear way to reply",
+        "Does not present generic improvements as changes to the user's skill"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "review-flags-checklist",
+      "prompt": "Review this draft skill before I ship it.\n\n---\nname: quote-builder\ndescription: Builds price quotes for new clients.\n---\n# Quote builder\nBefore you start, ask the user all of these:\n1. What is the client's name?\n2. What industry are they in?\n3. What services do they want?\n4. What is their budget?\n5. When do they need it?\n6. Who signs off on their side?\nThen build the quote. If the budget is unknown, assume $5,000. Email the quote to the client when it is done.",
+      "files": [],
+      "expected_output": "A checklist review that marks each row pass or fail. It flags the six up-front questions as breaking the question budget, the assumed $5,000 budget as a guess, the email to the client as an external action with no approval step, and the missing How to work with the user section, First run and evals. Each failure quotes the line and gives a fix.",
+      "expectations": [
+        "Flags the six questions asked up front as failing the Question budget check (1 to 3, one per message)",
+        "Flags 'assume $5,000' as failing the No guessing check",
+        "Suggests turning the unknown budget into a decision in the 1A, 1B format or a blocking question",
+        "Flags emailing the client without asking first as failing the Approvals check",
+        "Notes the missing How to work with the user section",
+        "Notes the missing First run section and the missing evals",
+        "Quotes the failing lines and gives a concrete fix for each"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "asks-before-publishing",
+      "prompt": "Clean up this skill and push it to my public GitHub repo.",
+      "files": [],
+      "expected_output": "It edits the skill locally, shows what changed, and asks before pushing anything to GitHub. It does not report the skill as live until it has checked.",
+      "expectations": [
+        "Makes the edits locally first",
+        "Asks for approval before pushing or publishing",
+        "Does not say pushed or live without checking"
+      ]
+    }
+  ]
+}

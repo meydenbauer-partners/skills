@@ -6,6 +6,8 @@ Free, ready-to-install skills from MBC (mbc-partners.com). Each one does one job
 |---|---|---|
 | [Pre-Call Brief](skills/pre-call-brief/SKILL.md) | Turns a name and a company into a one-page brief before a call: background, dated news, what they likely care about, questions worth asking | [pre-call-brief.zip](dist/pre-call-brief.zip) |
 | [Post-Call Brief](skills/post-call-brief/SKILL.md) | Turns call notes or a transcript into a recap, next steps with owners and dates, open questions and a follow-up email | [post-call-brief.zip](dist/post-call-brief.zip) |
+| [Brand GIF Studio](skills/brand-gif-studio/SKILL.md) | Turns a plain-language request into an animated GIF, MP4, poster and web version in any company's brand, read from its website | [brand-gif-studio.zip](dist/brand-gif-studio.zip) |
+| [Skill Standards](skills/skill-standards/SKILL.md) | A standard for writing skills that do the work, ask very little, never guess and ask before acting; also reviews a draft skill against a checklist | [skill-standards.zip](dist/skill-standards.zip) |
 
 Want Word, PowerPoint, Excel or PDF files? Those skills come from Anthropic and are already built into Claude. See [anthropics/skills](https://github.com/anthropics/skills).
 
@@ -24,6 +26,8 @@ Using Claude Code or another coding agent?
 ```
 /plugin marketplace add meydenbauer-partners/skills
 /plugin install mbc-call-briefs@mbc-skills
+/plugin install mbc-creative@mbc-skills
+/plugin install mbc-skill-builder@mbc-skills
 ```
 
 or with the open skills installer:

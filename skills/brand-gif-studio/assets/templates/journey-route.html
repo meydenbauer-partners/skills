@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>{{BRAND_NAME}}: lead to customer</title>
+<link rel="stylesheet" href="kit/kit.css"><script src="kit/icons.js"></script>
+<!-- SAMPLE-COPY: every visible string below (headline, standfirst, steps, chip) is sample copy for a
+     generic B2B "lead to customer" process. Rewrite it for the user's prompt using only facts they gave
+     or their own site states, then delete this comment. package.py refuses to finish while it remains. -->
+<style>
+.wrap{position:absolute;inset:0;padding:30px 32px}
+.top{display:flex;justify-content:space-between;align-items:center;height:32px}
+.chip{border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:10.5px;color:var(--teal-hi);background:rgba(var(--panel-rgb),.8)}
+h1{font-family:'BrandDisplay';font-weight:500;font-size:50px;line-height:1.03;letter-spacing:-.015em;margin-top:20px}
+h1 em{font-style:italic;font-weight:400;color:var(--teal-hi);display:inline-block;padding-bottom:3px}
+.stand{margin-top:10px;font-size:15px;line-height:1.45;color:var(--soft)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;position:relative}
+.colh{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-bottom:8px}
+.colh b{color:var(--teal-hi);font-weight:400}
+.col{position:relative;display:flex;flex-direction:column;gap:7px}
+.col .rail{position:absolute;left:-12px;top:18px;bottom:18px;width:2px;background:var(--line2)}
+.col .pk{position:absolute;left:-11px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--teal-hi);box-shadow:0 0 12px var(--teal-hi);z-index:3}
+.colA .pk{animation:pkA 6s linear infinite}.colB .pk{animation:pkB 6s linear infinite}
+@keyframes pkA{0%{top:18px;opacity:1}50%{top:calc(100% - 18px);opacity:1}50.1%,100%{opacity:0;top:calc(100% - 18px)}}
+@keyframes pkB{0%,49.9%{opacity:0;top:18px}50%{top:18px;opacity:1}100%{top:calc(100% - 18px);opacity:1}}
+.st{--bc:var(--line);position:relative;z-index:2;display:grid;grid-template-columns:24px 62px 1fr auto;align-items:center;gap:8px;height:68px;padding:0 12px 0 8px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,var(--card),var(--panel));animation:act 6s linear infinite;animation-delay:calc(var(--i) * .375s)}
+.st .no{font-family:'BrandMono';font-size:10.5px;color:var(--muted)}
+.st .ic{display:flex;justify-content:center;gap:4px}
+.st .tx b{display:block;font-size:13.5px;font-weight:600;line-height:1.25}
+.st .tx span{display:block;margin-top:3px;font-size:11px;color:var(--muted)}
+.st .tx .sk{font-family:'BrandMono';font-size:10.5px;color:var(--teal-hi)}
+.st .kd{font-family:'BrandMono';font-size:9.5px;letter-spacing:.06em;padding:2px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+/* "hero" = the client's own decision step (or named skill); "tool" = software that moves data */
+.st.hero{--bc:rgba(var(--teal-hi-rgb),.35);background:linear-gradient(180deg,rgba(var(--teal-deep-rgb),.8),rgba(var(--panel-rgb),.96));border-color:var(--bc)}
+.st.hero .kd{color:var(--claude-hi);border-color:rgba(var(--claude-rgb),.45)}
+.st.hero .ic .app{box-shadow:0 0 0 1px rgba(var(--claude-rgb),.5),0 0 14px rgba(var(--claude-rgb),.25)}
+.st.tool .tx b{color:var(--soft);font-weight:500}
+@keyframes act{0%,6.25%{border-color:var(--teal-hi);box-shadow:0 0 0 1px rgba(var(--teal-hi-rgb),.35),0 10px 24px -10px rgba(var(--teal-rgb),.6)}9%,100%{border-color:var(--bc);box-shadow:none}}
+.key{display:flex;align-items:center;gap:22px;margin-top:18px;height:58px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:12px;color:var(--soft)}
+.key span{display:flex;align-items:center;gap:8px}
+.key i{font-style:normal;font-family:'BrandMono';font-size:9.5px;letter-spacing:.06em;padding:2px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.key i.h{color:var(--claude-hi);border-color:rgba(var(--claude-rgb),.45)}
+/* Optional proof row: only numbers the user supplies and labels (see content-rules.md).
+.res{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:12px;margin-top:18px;height:58px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.res .l{font-size:9.5px;color:var(--muted)}.res div{display:flex;align-items:baseline;gap:8px}
+.res b{font-family:'BrandDisplay';font-weight:500;font-size:26px;color:var(--teal-hi);line-height:1}.res span{font-size:11.5px;color:var(--soft);line-height:1.2} */
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top">{{BRAND_LOCKUP}}<div class="chip mono" style="text-transform:none;letter-spacing:.04em">16 steps, 8 decisions</div></div>
+  <h1>Lead to customer,<br><em>your judgment at every step.</em></h1>
+  <p class="stand">Tools catch and move the data. Your own rules make each call, from first visit to paid invoice.</p>
+  <div class="cols">
+    <div><div class="colh mono"><b>Find and engage</b><span>01 to 08</span></div><div class="col colA"><div class="rail"></div><div class="pk"></div>
+      <div class="st tool" style="--i:0"><span class="no">01</span><div class="ic"><span data-mark="webflow" data-size="20"></span><span data-mark="linkedin" data-size="20"></span></div><div class="tx"><b>Leads come in</b><span>Site forms and LinkedIn</span></div><span class="kd">tool</span></div>
+      <div class="st hero" style="--i:1"><span class="no">02</span><div class="ic"><span data-mark="brand" data-size="24"></span></div><div class="tx"><b>Score fit and intent</b><span class="sk">your fit rules</span></div><span class="kd">decision</span></div>
+      <div class="st tool" style="--i:2"><span class="no">03</span><div class="ic"><span data-mark="zapier" data-size="20"></span><span data-mark="hubspot" data-size="20"></span></div><div class="tx"><b>Record created in the CRM</b><span>Automation</span></div><span class="kd">tool</span></div>
+      <div class="st hero" style="--i:3"><span class="no">04</span><div class="ic"><span data-mark="brand" data-size="24"></span></div><div class="tx"><b>Write the first touch</b><span class="sk">your voice</span></div><span class="kd">decision</span></div>
+      <div class="st tool" style="--i:4"><span class="no">05</span><div class="ic"><span data-mark="gmail" data-size="20"></span><span data-mark="linkedin" data-size="20"></span></div><div class="tx"><b>Outreach goes out</b><span>Email and LinkedIn</span></div><span class="kd">tool</span></div>
+      <div class="st hero" style="--i:5"><span class="no">06</span><div class="ic"><span data-mark="brand" data-size="24"></span></div><div class="tx"><b>Sort every reply</b><span class="sk">your reply playbook</span></div><span class="kd">decision</span></div>
+      <div class="st tool" style="--i:6"><span class="no">07</span><div class="ic"><span data-mark="calendly" data-size="20"></span><span data-mark="calendar" data-size="20"></span></div><div class="tx"><b>Meeting booked</b><span>Booking page</span></div><span class="kd">tool</span></div>
+      <div class="st hero" style="--i:7"><span class="no">08</span><div class="ic"><span data-mark="brand" data-size="24"></span></div><div class="tx"><b>Prep the first call</b><span class="sk">your discovery questions</span></div><span class="kd">decision</span></div>
+    </div></div>
+    <div><div class="colh mono"><b>Convert and serve</b><span>09 to 16</span></div><div class="col colB"><div class="rail"></div><div class="pk"></div>
+      <div class="st tool" style="--i:8"><span class="no">09</span><div class="ic"><span data-mark="calendar" data-size="20"></span><span data-mark="notion" data-size="20"></span></div><div class="tx"><b>Call held, notes filed</b><span>Calendar and Notion</span></div><span class="kd">tool</span></div>
+      <div class="st hero" style="--i:9"><span class="no">10</span><div class="ic"><span data-mark="brand" data-size="24"></span></div><div class="tx"><b>Diagnose the problem</b><span class="sk">your method</span></div><span class="kd">decision</span></div>
+      <div class="st hero" style="--i:10"><span class="no">11</span><div class="ic"><span data-mark="brand" data-size="24"></span></div><div class="tx"><b>Scope and price it</b><span class="sk">your pricing rules</span></div><span class="kd">decision</span></div>
+      <div class="st tool" style="--i:11"><span class="no">12</span><div class="ic"><span data-mark="gamma" data-size="20"></span><span data-mark="drive" data-size="20"></span></div><div class="tx"><b>Proposal built and shared</b><span>Slides and Drive</span></div><span class="kd">tool</span></div>
+      <div class="st tool" style="--i:12"><span class="no">13</span><div class="ic"><span data-mark="stripe" data-size="20"></span><span data-mark="quickbooks" data-size="20"></span></div><div class="tx"><b>Signed, paid, synced</b><span>Payments to accounting</span></div><span class="kd">tool</span></div>
+      <div class="st hero" style="--i:13"><span class="no">14</span><div class="ic"><span data-mark="brand" data-size="24"></span></div><div class="tx"><b>Plan the onboarding</b><span class="sk">your checklist</span></div><span class="kd">decision</span></div>
+      <div class="st tool" style="--i:14"><span class="no">15</span><div class="ic"><span data-mark="slack" data-size="20"></span><span data-mark="notion" data-size="20"></span></div><div class="tx"><b>Team kicked off</b><span>Slack and Notion</span></div><span class="kd">tool</span></div>
+      <div class="st hero" style="--i:15"><span class="no">16</span><div class="ic"><span data-mark="brand" data-size="24"></span></div><div class="tx"><b>Weekly progress report</b><span class="sk">your reporting standard</span></div><span class="kd">decision</span></div>
+    </div></div>
+  </div>
+  <div class="key"><span><i class="h">decision</i>Your rules and judgment</span><span><i>tool</i>Software that moves the data</span></div>
+  <!-- <div class="res"><span class="l mono">Results</span><div><b>N</b><span>user-supplied, labelled metric</span></div><div><b>N</b><span>user-supplied, labelled metric</span></div></div> -->
+  <div class="foot"><div class="tagline">{{TAGLINE}}</div><div class="sign">{{MARK_IMG}}<span class="url mono">{{URL}}</span></div></div>
+</div>
+</body></html>

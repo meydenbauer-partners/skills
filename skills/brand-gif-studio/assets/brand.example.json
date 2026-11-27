@@ -1,0 +1,32 @@
+{
+  "name": "Example Co",
+  "url": "https://example.com",
+  "logo": "brand/logo.png",
+  "logo_type": "icon",
+  "logo_invert": false,
+  "mark": null,
+  "theme": "dark",
+  "colors": {
+    "bg": null,
+    "panel": null,
+    "card": null,
+    "line": null,
+    "ink": null,
+    "soft": null,
+    "muted": null,
+    "accent": "#2f7de1",
+    "accent2": null,
+    "highlight": "#f2a03d"
+  },
+  "fonts": {
+    "display": "Fraunces",
+    "body": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "tagline": "Plain words. Clear work. Happy customers.",
+  "banned_words": [],
+  "cta": {
+    "text": "Book a call",
+    "url": "https://example.com/book"
+  }
+}

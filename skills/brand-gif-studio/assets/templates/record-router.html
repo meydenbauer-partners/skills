@@ -1,0 +1,299 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>{{BRAND_NAME}}: lead scoring and routing</title>
+<link rel="stylesheet" href="kit/kit.css"><script src="kit/icons.js"></script>
+<!-- SAMPLE-COPY: every visible string below (including the rows, routes and steps in the script) is sample
+     copy for a generic lead scoring and routing workflow; the record is fictional and labelled Illustrative.
+     Rewrite it for the user's prompt, then delete this comment. package.py refuses to finish while it remains. -->
+<style>
+.wrap{position:absolute;inset:0;padding:30px 32px}
+.top{display:flex;justify-content:space-between;align-items:center;height:32px}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:10.5px;color:var(--teal-hi);background:rgba(var(--panel-rgb),.8)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-family:'BrandDisplay';font-weight:500;font-size:54px;line-height:1.02;letter-spacing:-.015em;margin-top:20px}
+h1 em{font-style:italic;font-weight:400;color:var(--teal-hi)}
+.stand{margin-top:12px;font-size:15px;line-height:1.4;color:var(--soft)}
+
+.main{position:absolute;left:32px;top:262px;width:736px;height:440px}
+.win{position:absolute;top:0;height:440px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--card),var(--panel));overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,calc(.35*var(--shadow-k)))}
+.tb{height:30px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line);background:rgba(var(--bg-rgb),.55);font-size:11px;color:var(--soft)}
+.tb .dots{display:flex;gap:5px;margin-right:4px}.tb .dots i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+.tb .r{margin-left:auto;font-size:9.5px;color:var(--muted)}
+.ill{font-size:9px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 8px}
+
+/* left: CRM record */
+#crm{left:0;width:392px}
+.rh{height:54px;display:flex;align-items:center;gap:10px;padding:0 14px}
+.av{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--teal-deep));display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:var(--ink);border:1px solid var(--line2)}
+.rh .nm{font-size:16px;font-weight:600;letter-spacing:-.005em}
+.rh .sub{font-size:9.5px;color:var(--muted);margin-top:2px}
+.rh .new{color:var(--teal-hi)}
+.rh .ill{margin-left:auto}
+.tabs{height:26px;display:flex;gap:16px;padding:0 14px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);align-items:flex-end}
+.tabs span{padding-bottom:6px}.tabs .on{color:var(--ink);border-bottom:2px solid var(--teal-hi)}
+.attrs{padding:0 14px}
+.row{height:30px;display:grid;grid-template-columns:112px 1fr 18px;align-items:center;border-bottom:1px solid rgba(var(--line-rgb),.7);font-size:12px;position:relative}
+.row .k{color:var(--muted);font-size:11.5px}
+.row .val{position:relative;height:30px;display:flex;align-items:center}
+.row .hl{position:absolute;left:-14px;right:-14px;top:0;bottom:0;background:rgba(var(--teal-rgb),.16);opacity:0}
+.sk{position:absolute;left:0;top:11px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal-deep) 0%,var(--line2) 40%,var(--teal-deep) 80%);background-size:200% 100%;animation-name:shim;animation-duration:1s;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:-100% 0}}
+.skw{position:absolute;inset:0}
+.tv{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:middle;color:var(--ink);border-right:1.5px solid transparent;line-height:16px}
+.cp{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;border-radius:999px;padding:2px 10px;border:1px solid var(--line2);background:var(--card2)}
+.src{display:flex;justify-content:flex-end}
+.score{height:108px;display:flex;align-items:center;gap:16px;padding:0 14px 0 18px;border-bottom:1px solid var(--line);position:relative}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{position:absolute;inset:0}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .win2{height:30px;overflow:hidden}
+.ring .strip{font-family:'BrandDisplay';font-weight:500;font-size:30px;line-height:30px;text-align:center}
+.ring .of{font-size:9px;color:var(--muted);margin-top:1px}
+.sc{flex:1}
+.sc .lbl{font-size:9.5px;color:var(--muted);display:flex;justify-content:space-between}
+.flip{position:relative;height:26px;margin-top:7px;perspective:200px}
+.face{position:absolute;left:0;top:0;height:26px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:0 12px;font-size:12px;font-weight:600;backface-visibility:hidden}
+.fa{background:var(--card2);border:1px solid var(--line2);color:var(--soft);font-weight:500}
+.fa b{display:inline-flex;gap:3px}.fa b i{width:4px;height:4px;border-radius:50%;background:var(--muted);animation:blink 1s linear infinite}
+.fa b i:nth-child(2){animation-delay:.25s}.fa b i:nth-child(3){animation-delay:.5s}
+.fb{background:rgba(var(--claude-rgb),.14);border:1px solid var(--claude);color:var(--claude-hi);box-shadow:0 0 12px rgba(var(--claude-rgb),.2)}
+.fb .m{font-family:'BrandMono';font-size:9.5px;letter-spacing:.06em;color:var(--claude-hi);font-weight:400}
+.kv{display:flex;gap:14px;margin-top:9px;font-size:11px;color:var(--muted)}
+.kv span b{color:var(--ink);font-weight:500;margin-left:4px}
+.wb{height:46px;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:11.5px;color:var(--soft);position:relative}
+.wb .f{font-size:9.5px;color:var(--muted)}
+.wb .st{margin-left:auto;position:relative;width:64px;height:18px}
+.wb .st span{position:absolute;right:0;top:0;font-size:9.5px;line-height:18px}
+.wb .s1{color:var(--muted)}.wb .s2{color:var(--teal-hi)}
+.wb .bar{position:absolute;left:14px;right:14px;bottom:7px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.wb .bar i{position:absolute;inset:0;background:var(--teal-hi);transform-origin:left;transform:scaleX(0)}
+
+/* right: routing */
+#rt{left:404px;width:332px}
+.rhd{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:13px;font-weight:600}
+.rhd .mono{font-size:9.5px;color:var(--muted);font-weight:400}
+.tier{position:absolute;left:34px;width:286px;border:1px solid var(--line);border-radius:8px;background:rgba(var(--bg-rgb),.45);padding:8px 11px}
+.th{display:flex;align-items:center;gap:7px;height:20px}
+.th .td{width:8px;height:8px;border-radius:50%}
+.th b{font-size:13.5px;font-weight:600}
+.th .rg{font-size:9.5px;color:var(--muted)}
+.th .lg{margin-left:auto;display:flex;gap:5px}
+.tier p{font-size:11px;color:var(--soft);margin-top:3px}
+#hot{top:70px;height:150px}#warm{top:228px;height:50px}#cool{top:286px;height:50px}#cold{top:344px;height:50px}
+.arch{width:18px;height:18px;border-radius:4px;background:var(--card2);border:1px solid var(--line2);display:inline-flex;align-items:center;justify-content:center}
+.wait{position:absolute;left:11px;right:11px;top:62px;height:76px;border:1px dashed var(--line2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}
+.slk{margin-top:8px;display:flex;gap:8px;padding:7px 8px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.slk .who{font-size:11.5px;font-weight:600;display:flex;gap:6px;align-items:baseline}
+.slk .who .mono{font-size:8.5px;color:var(--muted);font-weight:400}
+.slk .tx{font-size:10.5px;color:var(--soft);line-height:1.35;margin-top:1px}
+.vp{margin-top:6px;display:flex;align-items:center;gap:7px;height:24px;padding:0 8px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:11px}
+.wave{display:flex;align-items:center;gap:2px;height:14px;margin-left:4px}
+.wave i{width:2px;height:12px;border-radius:1px;background:var(--teal-hi);animation:wv .75s ease-in-out infinite;transform-origin:center}
+@keyframes wv{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.vp .mono{margin-left:auto;font-size:9px;color:var(--teal-hi)}
+.rfoot{position:absolute;left:14px;right:14px;bottom:13px;display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}
+.ov{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.pk{position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--claude-hi);box-shadow:0 0 0 3px rgba(var(--claude-rgb),.25),0 0 12px rgba(var(--claude-rgb),.7);offset-path:path('M392 344 H420 V90 H438');offset-rotate:0deg;opacity:0}
+
+/* stepper */
+.steps{position:absolute;left:32px;top:718px;width:736px;height:184px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--card),var(--panel));box-shadow:0 18px 40px rgba(0,0,0,calc(.3*var(--shadow-k)))}
+.sh{position:absolute;left:16px;right:16px;top:12px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.sh .mono{font-size:9.5px;color:var(--muted);font-weight:400}
+.timer{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:3px 10px 3px 8px;background:rgba(var(--bg-rgb),.6)}
+.timer .tw{height:16px;overflow:hidden}
+.timer .ts{font-family:'BrandMono';font-size:12.5px;line-height:16px;color:var(--ink);font-weight:400}
+.timer .stt{position:relative;width:56px;height:16px}
+.timer .stt span{position:absolute;left:0;top:0;line-height:16px;font-size:9px}
+.timer .r1{color:var(--teal-hi)}.timer .r2{color:var(--soft)}
+.timer .ill2{font-size:9px;color:var(--muted);border-left:1px solid var(--line2);padding-left:8px}
+.track{position:absolute;top:60px;height:2px;background:var(--line2)}
+.fill{position:absolute;top:60px;height:2px;background:var(--teal-hi);transform-origin:left;transform:scaleX(0);box-shadow:0 0 6px rgba(var(--teal-hi-rgb),.6)}
+.sp{position:absolute;top:56px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px rgba(var(--teal-hi-rgb),.35),0 0 10px var(--teal-hi)}
+.st{position:absolute;top:45px;display:flex;flex-direction:column;align-items:center}
+.nd{position:relative;width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line2);background:var(--panel);display:flex;align-items:center;justify-content:center;font-family:'BrandMono';font-size:10px;color:var(--muted)}
+.nd .nl{display:flex}
+.nd .ck{position:absolute;right:-6px;top:-6px;width:15px;height:15px;border-radius:50%;background:var(--teal-hi);display:flex;align-items:center;justify-content:center;opacity:0;border:2px solid var(--panel)}
+.nd .png{position:absolute;inset:-6px;border-radius:12px;border:1.5px solid var(--teal-hi);opacity:0}
+.nd .png i{position:absolute;inset:0;border-radius:12px;box-shadow:0 0 12px rgba(var(--teal-hi-rgb),.6);animation:ping 1s ease-out infinite}
+@keyframes ping{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.st .sl{margin-top:8px;font-size:11.5px;font-weight:500;color:var(--soft);white-space:nowrap}
+.st .lgs{margin-top:6px;height:16px;display:flex;gap:4px;opacity:.45}
+.st .skn{margin-top:6px;height:16px;line-height:16px;font-family:'BrandMono';font-size:9px;color:var(--teal-hi);white-space:nowrap}
+.cr{position:absolute;left:16px;right:16px;bottom:13px;border-top:1px solid var(--line);padding-top:11px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--soft)}
+.cr .mono{font-size:9.5px;color:var(--teal-hi)}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="top">
+    {{BRAND_LOCKUP}}
+    <div class="chip mono">6 steps, 3 decisions, 1 CRM</div>
+  </div>
+  <h1>Every new lead,<br><em>scored and routed.</em></h1>
+  <p class="stand">Automation catches each new CRM record. Your rules research, tier and score it. Then it is routed.</p>
+</div>
+
+<div class="main">
+  <!-- CRM record -->
+  <div class="win" id="crm">
+    <div class="tb"><span class="dots"><i></i><i></i><i></i></span><span data-mark="hubspot" data-size="14"></span>CRM<span style="color:var(--muted)">/ Companies</span></div>
+    <div class="rh" id="rh">
+      <div class="av">FS</div>
+      <div><div class="nm">Fernhollow Systems</div><div class="sub mono"><span class="new">New record</span> · just now</div></div>
+      <span class="ill mono">Illustrative</span>
+    </div>
+    <div class="tabs"><span class="on">Overview</span><span>Activity</span><span>Notes</span><span>Emails</span></div>
+    <div class="attrs" id="attrs"></div>
+    <div class="score">
+      <div class="ring">
+        <svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--line)" stroke-width="7"/>
+          <circle id="arc" cx="42" cy="42" r="36" fill="none" stroke="var(--teal-hi)" stroke-width="7" stroke-linecap="round" stroke-dasharray="226.19" stroke-dashoffset="226.19" transform="rotate(-90 42 42)"/></svg>
+        <div class="num" id="numw"><div class="win2"><div class="strip" id="strip"></div></div><div class="of mono">/ 100</div></div>
+      </div>
+      <div class="sc">
+        <div class="lbl mono"><span>Lead score</span></div>
+        <div class="flip"><div class="face fa" id="fa">Scoring <b><i></i><i></i><i></i></b></div><div class="face fb" id="fb">Hot <span class="m">80+</span></div></div>
+        <div class="kv"><span id="kv1">Profile<b>B2B SaaS</b></span><span id="kv2">Priority<b>High</b></span></div>
+      </div>
+    </div>
+    <div class="wb"><span data-mark="hubspot" data-size="16"></span>CRM writeback <span class="f mono">score, tier, stage</span>
+      <div class="st"><span class="s1 mono" id="s1">Pending</span><span class="s2 mono" id="s2">Synced ✓</span></div>
+      <div class="bar"><i id="wbar"></i></div></div>
+  </div>
+
+  <!-- Routing -->
+  <div class="win" id="rt">
+    <div class="tb"><span class="dots"><i></i><i></i><i></i></span><span data-mark="zapier" data-size="14"></span>Automation<span style="color:var(--muted)">/ Lead routing</span></div>
+    <div class="rhd">Route by lead score</div>
+    <div class="tier" id="hot">
+      <div class="th"><b>Hot</b><span class="rg mono">80+</span><span class="lg"><span data-mark="calendly" data-size="20"></span><span data-mark="slack" data-size="20"></span></span></div>
+      <p>Same-day call offer + team alert</p>
+      <div class="wait" id="wait">Hot leads get a call offer and a team alert</div>
+      <div class="slk" id="slk"><span data-mark="slack" data-size="22"></span><div><div class="who">Lead alert<span class="mono">now</span></div><div class="tx">Fernhollow Systems scored 84. Commercial tier, new CRO, hiring SDRs.</div></div></div>
+      <div class="vp" id="vp"><span data-mark="calendly" data-size="16"></span>Booking link sent<span class="mono">Sent</span></div>
+    </div>
+    <div class="tier" id="warm"><div class="th"><b>Warm</b><span class="rg mono">60-79</span><span class="lg"><span data-mark="gmail" data-size="18"></span></span></div><p>Email sequence + follow-up call</p></div>
+    <div class="tier" id="cool"><div class="th"><b>Cool</b><span class="rg mono">40-59</span><span class="lg"><span data-mark="hubspot" data-size="18"></span></span></div><p>CRM nurture sequence</p></div>
+    <div class="tier" id="cold"><div class="th"><b>Cold</b><span class="rg mono">&lt;40</span><span class="lg"><span class="arch"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--soft)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg></span></span></div><p>Archive</p></div>
+    <div class="rfoot"><span data-mark="hubspot" data-size="14"></span><span data-mark="slack" data-size="14"></span>Every route writes back to the CRM</div>
+  </div>
+
+  <svg class="ov" width="736" height="440" viewBox="0 0 736 440">
+    <path d="M392 344 H420" stroke="var(--line2)" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+    <line x1="420" y1="90" x2="420" y2="369" stroke="var(--line2)" stroke-width="1.5"/>
+    <path d="M420 253 H438 M420 311 H438 M420 369 H438" stroke="var(--line2)" stroke-width="1.5"/>
+    <path id="lit" d="M392 344 H420 V90 H438" stroke="var(--claude)" stroke-width="2" fill="none" stroke-dasharray="308" stroke-dashoffset="308"/>
+    <circle cx="392" cy="344" r="4.5" fill="var(--panel)" stroke="var(--teal-hi)" stroke-width="1.5"/>
+    <circle cx="420" cy="90" r="4" fill="var(--claude)"/><circle cx="420" cy="253" r="4" fill="var(--warn)"/><circle cx="420" cy="311" r="4" fill="var(--teal-hi)"/><circle cx="420" cy="369" r="4" fill="var(--muted)"/>
+  </svg>
+  <div class="pk" id="pk"></div>
+</div>
+
+<!-- Pipeline stepper -->
+<div class="steps" id="steps">
+  <div class="sh"><span data-mark="zapier" data-size="16"></span>Workflow run
+    <div class="timer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--teal-hi)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+      <div class="tw"><div class="ts" id="ts"></div></div>
+      <div class="stt mono"><span class="r1" id="r1">Running</span><span class="r2" id="r2">Done</span></div>
+      <span class="ill2 mono">Illustrative</span></div>
+  </div>
+  <div class="track" id="track"></div><div class="fill" id="fill"></div>
+  <div id="stw"></div>
+  <div class="sp" id="sp"></div>
+  <div class="cr"><span class="mono">How it works</span>Your rules decide the tier. Automation does the rest.</div>
+</div>
+
+<div class="wrap" style="pointer-events:none"><div class="foot">
+  <div class="tagline">{{TAGLINE}}</div>
+  <div class="sign">{{MARK_IMG}}<span class="url mono">{{URL}}</span></div>
+</div></div>
+
+<script>
+// Deterministic timeline: builds CSS keyframes from story times (seconds within a 6 s loop). No timers.
+var L=6, OFF=5.2, css='';
+function P(t){return (t/L*100).toFixed(3)+'%'}
+function K(n,stops){css+='@keyframes '+n+'{'+stops.map(function(s){return P(s[0])+'{'+s[1]+'}'}).join('')+'}';
+  css+='#'+n+'{animation:'+n+' 6s linear -'+OFF+'s infinite}';}
+function KC(n,sel,stops){css+='@keyframes '+n+'{'+stops.map(function(s){return P(s[0])+'{'+s[1]+'}'}).join('')+'}';
+  css+=sel+'{animation:'+n+' 6s linear -'+OFF+'s infinite}';}
+var END=5.7, OUT=5.95;
+function fadeIn(t,d){d=d||0.2;return [[0,'opacity:0'],[t,'opacity:0'],[t+d,'opacity:1'],[END,'opacity:1'],[OUT,'opacity:0'],[6,'opacity:0']]}
+
+// record header
+K('rh',[[0,'opacity:0;transform:translateY(6px)'],[0.3,'opacity:1;transform:none'],[END,'opacity:1;transform:none'],[OUT,'opacity:0;transform:none'],[6,'opacity:0;transform:translateY(6px)']]);
+
+// attribute rows
+var rows=[{k:'Lead type',chip:'Company',t:0.55,lg:'brand'},{k:'Revenue band',v:'$10-25M',t:1.0,lg:'hubspot'},{k:'Headcount',v:'120-150',t:1.3,lg:'linkedin'},
+ {k:'Investors',v:'Series B, 2 VC funds',t:1.65,lg:'brand'},{k:'Recent activity',v:'New CRO, hiring SDRs',t:2.05,lg:'linkedin'},{k:'Tier',chip:'Commercial',t:2.6,lg:'brand'}];
+var h='';
+rows.forEach(function(r,i){
+  h+='<div class="row"><div class="hl" id="hl'+i+'"></div><span class="k">'+r.k+'</span><div class="val"><div class="skw" id="sk'+i+'"><div class="sk" style="width:'+(r.chip?70:(60+i*14))+'px"></div></div>'+
+   (r.chip?'<span class="cp" id="v'+i+'">'+r.chip+'</span>':'<span class="tv" id="v'+i+'">'+r.v+'</span>')+'</div><span class="src" id="lg'+i+'">'+mark(r.lg,16)+'</span></div>';
+  var t=r.t, s0=0.3+i*0.04;
+  K('sk'+i,[[0,'opacity:0'],[s0,'opacity:0'],[s0+0.1,'opacity:1'],[t,'opacity:1'],[t+0.05,'opacity:0'],[6,'opacity:0']]);
+  K('hl'+i,[[0,'opacity:0'],[t-0.05,'opacity:0'],[t+0.05,'opacity:1'],[t+0.45,'opacity:0'],[6,'opacity:0']]);
+  if(r.chip){K('v'+i,[[0,'opacity:0;transform:scale(.6)'],[t,'opacity:0;transform:scale(.6)'],[t+0.13,'opacity:1;transform:scale(1.08)'],[t+0.25,'opacity:1;transform:scale(1)'],[END,'opacity:1;transform:scale(1)'],[OUT,'opacity:0;transform:scale(1)'],[6,'opacity:0;transform:scale(.6)']]);}
+  else{var n=r.v.length, d=Math.min(0.32,0.03*n), w=(n+1)+'ch';
+    K('v'+i,[[0,'max-width:0;opacity:1;border-right-color:transparent'],[t-0.01,'max-width:0;opacity:1;border-right-color:transparent'],[t,'max-width:0;opacity:1;border-right-color:var(--teal-hi);animation-timing-function:steps('+n+',end)'],[t+d,'max-width:'+w+';opacity:1;border-right-color:var(--teal-hi)'],[t+d+0.2,'max-width:'+w+';opacity:1;border-right-color:transparent'],[END,'max-width:'+w+';opacity:1;border-right-color:transparent'],[OUT,'max-width:'+w+';opacity:0;border-right-color:transparent;animation-timing-function:steps(1,end)'],[6,'max-width:0;opacity:0;border-right-color:transparent']]);}
+  K('lg'+i,[[0,'opacity:0;transform:scale(.5)'],[t+0.25,'opacity:0;transform:scale(.5)'],[t+0.4,'opacity:1;transform:scale(1)'],[END,'opacity:1;transform:scale(1)'],[OUT,'opacity:0;transform:scale(1)'],[6,'opacity:0;transform:scale(.5)']]);
+});
+document.getElementById('attrs').innerHTML=h;
+
+// score ring + number
+var C=226.19, F=(C*0.16).toFixed(2);
+K('arc',[[0,'stroke-dashoffset:'+C],[2.95,'stroke-dashoffset:'+C+';stroke:var(--teal-hi);animation-timing-function:cubic-bezier(.3,.6,.4,1)'],[3.85,'stroke-dashoffset:'+F+';stroke:var(--teal-hi)'],[4.0,'stroke-dashoffset:'+F+';stroke:var(--claude)'],[END,'stroke-dashoffset:'+F+';stroke:var(--claude)'],[OUT,'stroke-dashoffset:'+C+';stroke:var(--claude)'],[6,'stroke-dashoffset:'+C+';stroke:var(--teal-hi)']]);
+var sv=[];for(var v=0;v<=84;v+=7)sv.push(v);document.getElementById('strip').innerHTML=sv.map(function(x){return '<div>'+x+'</div>'}).join('');
+var SH=-(sv.length-1)*30;
+K('strip',[[0,'transform:translateY(0)'],[2.95,'transform:translateY(0);animation-timing-function:steps('+(sv.length-1)+',end)'],[3.85,'transform:translateY('+SH+'px)'],[OUT,'transform:translateY('+SH+'px);animation-timing-function:steps(1,end)'],[6,'transform:translateY(0)']]);
+K('numw',[[0,'opacity:.35'],[2.9,'opacity:.35'],[3.0,'opacity:1'],[END,'opacity:1'],[OUT,'opacity:.35'],[6,'opacity:.35']]);
+// route flip
+K('fa',[[0,'opacity:0;transform:rotateX(0)'],[2.9,'opacity:0;transform:rotateX(0)'],[3.0,'opacity:1;transform:rotateX(0)'],[3.8,'opacity:1;transform:rotateX(0)'],[3.92,'opacity:0;transform:rotateX(90deg)'],[6,'opacity:0;transform:rotateX(90deg)']]);
+K('fb',[[0,'opacity:0;transform:rotateX(-90deg)'],[3.92,'opacity:0;transform:rotateX(-90deg)'],[4.05,'opacity:1;transform:rotateX(0)'],[END,'opacity:1;transform:rotateX(0)'],[OUT,'opacity:0;transform:rotateX(0)'],[6,'opacity:0;transform:rotateX(-90deg)']]);
+K('kv1',fadeIn(2.7));K('kv2',fadeIn(3.95));
+// writeback
+K('wbar',[[0,'transform:scaleX(0)'],[4.9,'transform:scaleX(0)'],[5.4,'transform:scaleX(1)'],[END,'transform:scaleX(1);opacity:1'],[OUT,'transform:scaleX(1);opacity:0'],[6,'transform:scaleX(0);opacity:0']]);
+K('s1',[[0,'opacity:1'],[5.35,'opacity:1'],[5.45,'opacity:0'],[OUT,'opacity:0'],[6,'opacity:1']]);
+K('s2',[[0,'opacity:0'],[5.35,'opacity:0'],[5.45,'opacity:1'],[END,'opacity:1'],[OUT,'opacity:0'],[6,'opacity:0']]);
+
+// routing
+K('lit',[[0,'stroke-dashoffset:308;opacity:1'],[3.95,'stroke-dashoffset:308;opacity:1'],[4.45,'stroke-dashoffset:0;opacity:1'],[END,'stroke-dashoffset:0;opacity:1'],[OUT,'stroke-dashoffset:0;opacity:0'],[6,'stroke-dashoffset:308;opacity:0']]);
+K('pk',[[0,'offset-distance:0%;opacity:0'],[3.95,'offset-distance:0%;opacity:0'],[4.02,'offset-distance:0%;opacity:1;animation-timing-function:cubic-bezier(.45,0,.55,1)'],[4.45,'offset-distance:100%;opacity:1'],[4.6,'offset-distance:100%;opacity:0'],[6,'offset-distance:100%;opacity:0']]);
+var OFFS='border-color:var(--line);box-shadow:none;background:rgba(var(--bg-rgb),.45)', ON='border-color:var(--claude);box-shadow:0 8px 22px rgba(var(--bg-rgb),.6),0 0 16px rgba(var(--claude-rgb),.18);background:rgba(var(--claude-rgb),.07)';
+K('hot',[[0,OFFS],[4.4,OFFS],[4.55,ON],[END,ON],[OUT,OFFS],[6,OFFS]]);
+K('slk',[[0,'opacity:0;transform:translateY(8px)'],[4.6,'opacity:0;transform:translateY(8px)'],[4.8,'opacity:1;transform:none'],[END,'opacity:1;transform:none'],[OUT,'opacity:0;transform:none'],[6,'opacity:0;transform:translateY(8px)']]);
+K('wait',[[0,'opacity:1'],[4.5,'opacity:1'],[4.6,'opacity:0'],[END,'opacity:0'],[OUT,'opacity:1'],[6,'opacity:1']]);
+K('vp',[[0,'opacity:0;transform:translateY(8px)'],[4.85,'opacity:0;transform:translateY(8px)'],[5.05,'opacity:1;transform:none'],[END,'opacity:1;transform:none'],[OUT,'opacity:0;transform:none'],[6,'opacity:0;transform:translateY(8px)']]);
+
+// stepper: automation steps (tool logos) interleaved with the client's own decision steps (brand mark)
+var steps=[{n:'zapier',t:'New record',lg:['hubspot']},{n:'brand',t:'Research',sk:'company research'},{n:'brand',t:'Signals',sk:'buying signals'},
+ {n:'brand',t:'Tier and score',sk:'your fit rules'},{n:'zapier',t:'Route by tier',lg:['calendly','gmail','hubspot','slack']},{n:'zapier',t:'Write back',lg:['hubspot','slack']}];
+var N=steps.length, S=[0,0.45,1.85,2.45,3.9,4.9,5.6], X0=16, CWS=[96,140,140,124,108,96], CX=[], acc=X0, sh='';
+CWS.forEach(function(w){CX.push(acc+w/2);acc+=w;});
+steps.forEach(function(s,i){var cx=CX[i], CW=CWS[i];
+  sh+='<div class="st" style="left:'+cx.toFixed(1)+'px;width:'+(CW-4).toFixed(1)+'px;margin-left:-'+((CW-4)/2).toFixed(1)+'px"><div class="nd'+(s.n=='brand'?' skl':'')+'" id="nd'+i+'"><span class="nl" id="nl'+i+'">'+mark(s.n,20)+'</span><span class="ck" id="ck'+i+'"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="png" id="pg'+i+'"><i></i></span></div><div class="sl" id="sl'+i+'">'+s.t+'</div>'+
+   (s.sk?'<div class="skn" id="lgs'+i+'">'+s.sk+'</div>':'<div class="lgs" id="lgs'+i+'">'+s.lg.map(function(m){return mark(m,16)}).join('')+'</div>')+'</div>';
+  var a=S[i], d=S[i+1], idle='border-color:var(--line2);box-shadow:none', act='border-color:var(--teal-hi);box-shadow:0 0 0 1px rgba(var(--teal-hi-rgb),.3),0 6px 16px rgba(var(--bg-rgb),.6),0 0 14px rgba(var(--teal-rgb),.3)', done='border-color:var(--teal);box-shadow:none';
+  K('nd'+i,[[0,idle],[a,idle],[a+0.1,act],[d,act],[d+0.1,done],[END,done],[OUT,idle],[6,idle]]);
+  K('nl'+i,[[0,'opacity:.45'],[a,'opacity:.45'],[a+0.1,'opacity:1'],[END,'opacity:1'],[OUT,'opacity:.45'],[6,'opacity:.45']]);
+  K('ck'+i,[[0,'opacity:0;transform:scale(.5)'],[d,'opacity:0;transform:scale(.5)'],[d+0.12,'opacity:1;transform:scale(1)'],[END,'opacity:1;transform:scale(1)'],[OUT,'opacity:0;transform:scale(1)'],[6,'opacity:0;transform:scale(.5)']]);
+  K('pg'+i,[[0,'opacity:0'],[a,'opacity:0'],[a+0.1,'opacity:1'],[d,'opacity:1'],[d+0.1,'opacity:0'],[6,'opacity:0']]);
+  K('sl'+i,[[0,'color:var(--soft)'],[a,'color:var(--soft)'],[a+0.1,'color:var(--teal-hi)'],[d,'color:var(--teal-hi)'],[d+0.1,'color:var(--ink)'],[END,'color:var(--ink)'],[OUT,'color:var(--soft)'],[6,'color:var(--soft)']]);
+  K('lgs'+i,[[0,'opacity:.45'],[a,'opacity:.45'],[a+0.1,'opacity:1'],[END,'opacity:1'],[OUT,'opacity:.45'],[6,'opacity:.45']]);
+});
+document.getElementById('stw').innerHTML=sh;
+var x0=CX[0], W=CX[N-1]-CX[0], tr=document.getElementById('track'), fl=document.getElementById('fill');
+tr.style.left=fl.style.left=x0+'px'; tr.style.width=fl.style.width=W+'px';
+var fs=[[0,'transform:scaleX(0);opacity:1']], ps=[[0,'transform:translateX(0);opacity:0']];
+for(var i=1;i<N;i++){fs.push([S[i]-0.2,'transform:scaleX('+((CX[i-1]-x0)/W).toFixed(4)+');opacity:1']);fs.push([S[i],'transform:scaleX('+((CX[i]-x0)/W).toFixed(4)+');opacity:1']);
+  var xa=(CX[i-1]-x0+20).toFixed(1), xb=(CX[i]-x0-20).toFixed(1);
+  ps.push([S[i]-0.2,'transform:translateX('+xa+'px);opacity:0']);ps.push([S[i]-0.18,'transform:translateX('+xa+'px);opacity:1']);
+  ps.push([S[i]-0.02,'transform:translateX('+xb+'px);opacity:1']);ps.push([S[i],'transform:translateX('+xb+'px);opacity:0']);}
+fs.push([END,'transform:scaleX(1);opacity:1']);fs.push([OUT,'transform:scaleX(1);opacity:0;animation-timing-function:steps(1,end)']);fs.push([6,'transform:scaleX(0);opacity:0']);
+ps.push([6,'transform:translateX(0);opacity:0']);
+K('fill',fs); document.getElementById('sp').style.left=x0+'px'; K('sp',ps);
+// timer 0:00 -> 0:24 (illustrative)
+var tl=[];for(var s=0;s<=24;s++)tl.push('<div>0:'+(s<10?'0':'')+s+'</div>');document.getElementById('ts').innerHTML=tl.join('');
+K('ts',[[0,'transform:translateY(0);animation-timing-function:steps(24,end)'],[5.6,'transform:translateY(-384px)'],[6,'transform:translateY(-384px)']]);
+K('r1',[[0,'opacity:1'],[5.55,'opacity:1'],[5.65,'opacity:0'],[6,'opacity:0']]);
+K('r2',[[0,'opacity:0'],[5.55,'opacity:0'],[5.65,'opacity:1'],[6,'opacity:1']]);
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+</script>
+</body></html>
