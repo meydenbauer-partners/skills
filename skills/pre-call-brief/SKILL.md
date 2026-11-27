@@ -17,11 +17,11 @@ Turn a name and a company into a one-page brief you can read in two minutes befo
 - Approvals: never send an email, post or message for the user. Draft it and let them send it.
 
 ## First run
-If `brief-profile.md` does not exist yet (or, where you cannot save files, nothing about it is in your memory or project instructions), set up once before the first brief. Ask one question at a time, each with a recommended answer:
+If `pre-call-profile.md` does not exist yet (or, where you cannot save files, nothing about it is in your memory or project instructions), set up once before the first brief. Ask one question at a time, each with a recommended answer:
 1. What you sell, in one line. Ask them to upload a one-pager or share their website instead of typing, if they have one.
 2. Who you usually meet (for example "operations leaders at mid-size logistics companies").
 3. Anything you always want checked (for example "whether they use a competitor", "recent funding").
-Save the answers to `brief-profile.md` (or memory), read them back in one line, then write the brief they asked for. Use the profile to shape "what they likely care about" and the questions. Never rerun setup; if they say "update my setup", ask the three questions again.
+Save the answers to `pre-call-profile.md` (or memory), read them back in one line, then write the brief they asked for. Use the profile to shape "what they likely care about" and the questions. Never rerun setup; if they say "update my setup", ask the three questions again.
 
 ## What to ask for
 

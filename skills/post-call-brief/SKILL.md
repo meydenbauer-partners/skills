@@ -17,11 +17,11 @@ Turn what happened on a call into a recap and a follow-up email in a few minutes
 - Approvals: never send an email, post or message for the user. Draft it and let them send it.
 
 ## First run
-If `brief-profile.md` does not exist yet (or, where you cannot save files, nothing about it is in your memory or project instructions), set up once before the first recap. Ask one question at a time, each with a recommended answer:
+If `post-call-profile.md` does not exist yet (or, where you cannot save files, nothing about it is in your memory or project instructions), set up once before the first recap. Ask one question at a time, each with a recommended answer:
 1. Your name, role and company, for the email sign-off.
 2. Your usual next step after a good call (for example "a 30-minute demo", "a proposal by Friday"), plus a booking link if you use one.
 3. A follow-up email you liked sending. Ask them to paste or upload one so you can match their voice; skip if they have none.
-Save the answers to `brief-profile.md` (or memory), read them back in one line, then write the recap they asked for. Never rerun setup; if they say "update my setup", ask the three questions again.
+Save the answers to `post-call-profile.md` (or memory), read them back in one line, then write the recap they asked for. Never rerun setup; if they say "update my setup", ask the three questions again.
 
 ## What to ask for
 

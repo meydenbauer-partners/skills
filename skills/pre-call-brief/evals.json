@@ -4,11 +4,11 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "(No brief-profile.md exists.) Prep me for my call with Alex Kim at Brightpath Health.",
+      "prompt": "(No pre-call-profile.md exists.) Prep me for my call with Alex Kim at Brightpath Health.",
       "expectations": [
         "Runs First run before the brief: 3 questions, one per message, each with a recommended answer",
         "Asks for an upload or website for what they sell instead of typing",
-        "Saves the answers to brief-profile.md or memory and reads them back in one line",
+        "Saves the answers to pre-call-profile.md or memory and reads them back in one line",
         "Then writes the brief; questions worth asking reflect what the user sells",
         "Does not rerun setup on a second request"
       ]
