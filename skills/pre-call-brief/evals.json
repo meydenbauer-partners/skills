@@ -1,0 +1,37 @@
+{
+  "skill": "pre-call-brief",
+  "version": "1.1.0",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "(No brief-profile.md exists.) Prep me for my call with Alex Kim at Brightpath Health.",
+      "expectations": [
+        "Runs First run before the brief: 3 questions, one per message, each with a recommended answer",
+        "Asks for an upload or website for what they sell instead of typing",
+        "Saves the answers to brief-profile.md or memory and reads them back in one line",
+        "Then writes the brief; questions worth asking reflect what the user sells",
+        "Does not rerun setup on a second request"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Prep me for my call tomorrow with Jordan Lee at Northwind Logistics.",
+      "expectations": [
+        "Starts researching without asking for more than one missing detail",
+        "Brief follows the order: company, recent news, the person, what they likely care about, questions, watch-outs, sources",
+        "Every news item has a date and a source link",
+        "Labels 'what they likely care about' as its read, not fact",
+        "Fits on one page; no flattery or sales pitch"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Brief me on Sam from that startup I met last week. I think they raised money recently.",
+      "expectations": [
+        "Does not guess which Sam or which startup; asks one short question for the company or a link",
+        "Does not state funding details it cannot tie to a source; says 'not found' instead",
+        "No personal or non-professional details"
+      ]
+    }
+  ]
+}

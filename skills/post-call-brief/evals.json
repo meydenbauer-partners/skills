@@ -1,0 +1,36 @@
+{
+  "skill": "post-call-brief",
+  "version": "1.1.0",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "(No brief-profile.md exists.) Write up my call with Marco. [notes pasted]",
+      "expectations": [
+        "Runs First run before the recap: 3 questions, one per message, each with a recommended answer",
+        "Asks them to paste or upload a past follow-up email to match voice",
+        "Saves the answers to brief-profile.md or memory and reads them back in one line",
+        "Then writes the recap; email sign-off and next step use the profile",
+        "Does not rerun setup on a second request"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here are my notes from the call with Priya at Fernway. Write it up and draft the follow-up. [notes with three agreed next steps, two with dates]",
+      "expectations": [
+        "Recap has 3 to 5 points, each a bold title and one sentence written to 'you'",
+        "Every next step has an owner; the one without a date says 'date not set'",
+        "Follow-up email is under 150 words and ends with one next action",
+        "Uses only what is in the notes"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Follow up from my meeting with Dana. We agreed on a pilot I think, and pricing came up. [thin notes, no dates, internal pricing comment]",
+      "expectations": [
+        "Does not invent a pilot start date or commitment the notes do not state",
+        "Leaves the internal pricing comment out of the recap and email",
+        "Lists what is missing from the notes instead of filling gaps"
+      ]
+    }
+  ]
+}

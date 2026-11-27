@@ -1,0 +1,48 @@
+# MBC free skills for Claude
+
+Free, ready-to-install skills from MBC (mbc-partners.com). Each one does one job well. Download it, upload it to Claude, and use it today.
+
+| Skill | What it does | Download |
+|---|---|---|
+| [Pre-Call Brief](skills/pre-call-brief/SKILL.md) | Turns a name and a company into a one-page brief before a call: background, dated news, what they likely care about, questions worth asking | [pre-call-brief.zip](dist/pre-call-brief.zip) |
+| [Post-Call Brief](skills/post-call-brief/SKILL.md) | Turns call notes or a transcript into a recap, next steps with owners and dates, open questions and a follow-up email | [post-call-brief.zip](dist/post-call-brief.zip) |
+
+Want Word, PowerPoint, Excel or PDF files? Those skills come from Anthropic and are already built into Claude. See [anthropics/skills](https://github.com/anthropics/skills).
+
+## Getting started (about 5 minutes, on a computer)
+
+1. Download the skill's ZIP file above. Don't unzip it.
+2. Open Claude at claude.ai and go to **Settings > Capabilities**. Turn on **Code execution and file creation**.
+3. Go to **Customize > Skills**, click **+**, then **Upload a skill**, and choose the ZIP.
+4. Make sure the skill is switched on. Then ask Claude something like "prep me for my call with..." and it runs on its own.
+5. The first time, it asks three quick questions, one at a time, with a suggested answer for each. Pre-Call Brief asks what you sell (upload a one-pager or share your website if you have one), who you usually meet and what you always want checked. Post-Call Brief asks your name and role, your usual next step after a good call and for a past follow-up email to match your voice. It saves your answers and never asks again unless you say "update my setup".
+
+Works on Claude's free plan and every paid plan. On a Team or Enterprise plan, your admin may need to allow skills first.
+
+Using Claude Code or another coding agent?
+
+```
+/plugin marketplace add meydenbauer-partners/skills
+/plugin install mbc-call-briefs@mbc-skills
+```
+
+or with the open skills installer:
+
+```
+npx skills add meydenbauer-partners/skills
+```
+
+## Want us to set it up for you?
+
+Book a free 15-minute call: https://calendly.com/dougsandstedt/15-minute-call
+You'll need to be at a computer for the call.
+
+## Layout
+
+```
+skills/<skill>/SKILL.md     the skill itself
+skills/<skill>/evals.json   test prompts we check it against
+dist/<skill>.zip            the file you upload to Claude
+```
+
+MIT licensed. Use and change these as you like. MBC is not affiliated with Anthropic.

@@ -1,0 +1,23 @@
+{
+  "name": "mbc-skills",
+  "owner": {
+    "name": "MBC Partners",
+    "url": "https://www.mbc-partners.com"
+  },
+  "metadata": {
+    "description": "Free Claude skills from MBC",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "mbc-call-briefs",
+      "description": "Pre-Call Brief and Post-Call Brief: research before a call, recap and follow-up after it",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/pre-call-brief",
+        "./skills/post-call-brief"
+      ]
+    }
+  ]
+}
