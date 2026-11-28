@@ -55,6 +55,7 @@ An item that does not apply (an all-cash deal has no debt) is written as "not ap
 - Never round inside the export. The OM applies the sponsor's display format.
 - An internal inconsistency (a stated ratio that does not match its inputs) is flagged in `notes` with a `CONFLICT:` entry, ahead of any plain note. Stage 4 logs each one as CONFLICTED.
 - A figure no document holds is a blank `value` with a `MISSING:` entry in `notes`. Stage 4 treats it as hard stop 1 (SPONSOR-DATA).
+- A figure rounded in its document carries `PRINTED: <as printed>` in `notes` (for example `PRINTED: $20,833`). The cross-checks use it for the rounding tolerance, so a reload reconciles the same way the export did.
 - Refuse to write when a term the math uses is absent. A calculator default never reaches the export.
 - A `source` of `UNSOURCED` names no document. A `source` ending "cell not cited" names the document only. Stage 4 logs both as UNVERIFIED until the cell or page is supplied.
 - A derived row (for example a cap rate computed from NOI and price) is written only after the user approves its basis, with `source` "derived: <formula>" and a `DERIVED:` note naming who approved it and when.

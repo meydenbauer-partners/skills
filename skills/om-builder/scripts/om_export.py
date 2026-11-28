@@ -15,14 +15,16 @@ FIGURES.json (see assets/example-deal/figures.json):
                     document holds it (the row is written blank with a MISSING note).
                     source is "<file> <sheet!cell | p.N>". A row with no source is UNSOURCED.
                     printed is the figure exactly as the document prints it ("7.10%"); it sets
-                    the rounding tolerance for the cross-checks.
+                    the rounding tolerance for the cross-checks, and is kept in the export as a
+                    PRINTED note so later checks and the builders use the same tolerance.
                     formula + approved: a derived row, for example "trailing.noi / price.proposed",
                     only after the user approved that basis; the value is computed here and
                     recorded as DERIVED.
   not_applicable    [{item, reason, source}] for a contract item that does not apply (no debt,
                     no renovation); the user must confirm it.
   known_conflicts   [{ids: [id prefix, ...], note}] two documents disagree; carried as CONFLICT.
-  model_files       [path, ...] the user's own model or statements, copied in and hashed.
+  model_files       [path, ...] the user's own model or statements, copied in and hashed. Each
+                    needs its own file name, and none may be named results.csv or export.sha256.
 
 Writes results.csv (sorted by id, values never rounded), any model files, and export.sha256
 (check it with `shasum -a 256 -c export.sha256` or `om_export.py check`).
@@ -76,9 +78,21 @@ IDENTITIES = [
 ]
 
 
+PRINTED_NOTE = re.compile(r"PRINTED: ([^;]+)")
+RESERVED = {"results.csv", "export.sha256"}
+
+
+def printed_text(row):
+    """`printed` from the figures file, or the PRINTED note it leaves in the export after a reload."""
+    if row.get("printed"):
+        return str(row["printed"])
+    m = PRINTED_NOTE.search(row.get("notes") or "")
+    return m.group(1).strip() if m else ""
+
+
 def tolerance(row):
     """Half of the last printed digit, from `printed` when given, else from the value itself."""
-    text = str(row.get("printed") or "")
+    text = printed_text(row)
     m = re.search(r"-?[\d,]*\.?\d+", text)
     if m:
         digits = m.group(0).replace(",", "")
@@ -249,6 +263,11 @@ def build(args):
                 continue
             derived.append(f)
         notes = [str(f.get("notes") or "").strip()] if f.get("notes") else []
+        if str(f.get("printed") or "").strip():
+            printed = str(f["printed"]).strip()
+            if ";" in printed or "\n" in printed:
+                errors.append(f"{fid}: printed must be one line with no semicolon")
+            notes.append(f"PRINTED: {printed}")
         value = f.get("value")
         if isinstance(value, str) and not value.strip():
             value = None
@@ -328,7 +347,15 @@ def build(args):
         if not os.path.exists(p):
             print(f"Nothing written.\nERROR: model file not found: {mf}")
             return 1
-        files[os.path.basename(p)] = open(p, "rb").read()
+        name = os.path.basename(p)
+        if name in RESERVED:
+            print(f"Nothing written.\nERROR: model file {mf} is named {name}, which the export writes itself. "
+                  "Rename the copy before exporting.")
+            return 1
+        if name in files:
+            print(f"Nothing written.\nERROR: two model files are both named {name}. Rename one before exporting.")
+            return 1
+        files[name] = open(p, "rb").read()
     hashes = {n: hashlib.sha256(b).hexdigest() for n, b in files.items()}
     sha_text = "".join(f"{hashes[n]}  {n}\n" for n in sorted(hashes))
     existing = os.path.join(out, "export.sha256")
