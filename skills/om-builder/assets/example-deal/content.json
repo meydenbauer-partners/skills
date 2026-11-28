@@ -1,0 +1,69 @@
+{
+  "_about": "Fictional example copy file. One entry per page id. Every figure is a {{fig:id|format}} token or a fig field; nothing numeric is typed. Formats: usd, pct, x, int, year, years, number, text.",
+  "deal": {"title": "Larkspur Court, Confidential Offering Memorandum (fictional example)"},
+  "pages": [
+    {"id": "cover", "pattern": "cover", "eyebrow": "Confidential offering memorandum", "title": "{{fig:deal.property}}",
+     "subtitle": "{{fig:deal.units|int}} apartment homes, {{fig:deal.address}}",
+     "body": ["A fictional example deal for the om-builder skill."]},
+    {"id": "legal", "pattern": "legal", "title": "Important notice"},
+    {"id": "summary", "pattern": "stats", "eyebrow": "Investment summary", "title": "A stabilized asset with light value-add upside",
+     "stats": [
+       {"label": "Purchase price", "fig": "price.proposed", "format": "usd"},
+       {"label": "Price per unit", "fig": "price.per_unit", "format": "usd"},
+       {"label": "T-12 cap rate on price", "fig": "trailing.cap_rate_on_price", "format": "pct"},
+       {"label": "Projected levered IRR", "fig": "returns.levered_irr", "format": "pct"}
+     ],
+     "body": ["The business plan renovates unit interiors and refreshes the exterior. Pro forma rents rise to {{fig:rent.1_bed.pro_forma_rent|usd}} for a one-bedroom and {{fig:rent.2_bed.pro_forma_rent|usd}} for a two-bedroom after renovation."],
+     "note": "Projected figures are estimates from the sponsor's model ({{fig:scenario.name}}) and are not guaranteed."},
+    {"id": "property", "pattern": "split", "eyebrow": "The property", "title": "Larkspur Court",
+     "body": ["A garden-style community with surface parking and a central courtyard."],
+     "facts": [
+       {"label": "Units", "fig": "deal.units", "format": "int"},
+       {"label": "Rentable SF", "fig": "deal.rentable_sf", "format": "int"},
+       {"label": "Year built", "fig": "deal.year_built", "format": "year"},
+       {"label": "Price per SF", "fig": "price.per_sf", "format": "usd"}
+     ]},
+    {"id": "operations", "pattern": "table", "eyebrow": "Trailing operations", "title": "T-12 operating summary",
+     "body": ["Trailing period: {{fig:trailing.period}}."],
+     "table": {"columns": ["Line", "Amount"], "rows": [
+       [{"text": "Total income"}, {"fig": "trailing.total_income", "format": "usd"}],
+       [{"text": "Operating costs"}, {"fig": "trailing.operating_costs", "format": "usd"}],
+       [{"text": "Net operating income"}, {"fig": "trailing.noi", "format": "usd"}]
+     ]}},
+    {"id": "rents", "pattern": "table", "eyebrow": "Business plan", "title": "Rent schedule",
+     "table": {"columns": ["Unit type", "Units", "In-place rent", "Pro forma rent"], "rows": [
+       [{"text": "1 bed"}, {"fig": "rent.1_bed.units", "format": "int"}, {"fig": "rent.1_bed.in_place_rent", "format": "usd"}, {"fig": "rent.1_bed.pro_forma_rent", "format": "usd"}],
+       [{"text": "2 bed"}, {"fig": "rent.2_bed.units", "format": "int"}, {"fig": "rent.2_bed.in_place_rent", "format": "usd"}, {"fig": "rent.2_bed.pro_forma_rent", "format": "usd"}]
+     ]},
+     "note": "In-place rents from the rent roll; pro forma rents are projected after renovation (unrenovated today)."},
+    {"id": "renovation", "pattern": "table", "eyebrow": "Business plan", "title": "Renovation budget",
+     "table": {"columns": ["Scope", "Units", "Cost"], "rows": [
+       [{"text": "Unit interiors"}, {"fig": "reno.interior.units", "format": "int"}, {"fig": "reno.interior.cost", "format": "usd"}],
+       [{"text": "Exterior refresh"}, {"text": ""}, {"fig": "reno.exterior.cost", "format": "usd"}],
+       [{"text": "Total budget"}, {"text": ""}, {"fig": "reno.budget_stated", "format": "usd"}]
+     ]}},
+    {"id": "capital", "pattern": "table", "eyebrow": "Capital and terms", "title": "Capital stack, fees and distributions",
+     "table": {"columns": ["Item", "Terms"], "rows": [
+       [{"text": "Senior loan"}, {"fig": "debt.amount", "format": "usd"}],
+       [{"text": "Interest rate"}, {"fig": "debt.rate", "format": "pct"}],
+       [{"text": "Interest-only period, years"}, {"fig": "debt.io_years", "format": "years"}],
+       [{"text": "Investor equity"}, {"fig": "sources.equity", "format": "usd"}],
+       [{"text": "Acquisition"}, {"fig": "fee.acquisition.rate", "format": "pct"}],
+       [{"text": "Asset management"}, {"fig": "fee.asset_management.rate", "format": "pct"}],
+       [{"text": "Preferred return"}, {"fig": "pref.rate", "format": "pct"}],
+       [{"text": "Preferred return terms"}, {"fig": "pref.terms"}],
+       [{"text": "Split after the hurdle, investors"}, {"fig": "promote.tier_1.lp_split", "format": "pct"}]
+     ]}},
+    {"id": "returns", "pattern": "stats", "eyebrow": "Projected returns", "title": "Projected investor returns",
+     "stats": [
+       {"label": "Levered IRR, projected", "fig": "returns.levered_irr", "format": "pct"},
+       {"label": "Equity multiple, projected", "fig": "returns.levered_equity_multiple", "format": "x"},
+       {"label": "Average cash-on-cash, projected", "fig": "returns.average_cash_on_cash", "format": "pct"},
+       {"label": "Exit cap rate", "fig": "sale.exit_cap", "format": "pct"}
+     ],
+     "note": "Projections, not guarantees. Hold period {{fig:sale.hold_years|years}} years; sale costs {{fig:sale.cost_pct|pct}} of gross sale value."},
+    {"id": "sponsor", "pattern": "sponsor", "eyebrow": "The sponsor", "title": "About the sponsor",
+     "body": ["Copy this page from the sponsor's approved track record upload. In this example no track record was uploaded, so the page stays a draft."]},
+    {"id": "back", "pattern": "back", "title": "Contact the sponsor", "body": ["Questions about this offering go to the sponsor."]}
+  ]
+}

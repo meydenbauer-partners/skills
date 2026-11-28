@@ -8,6 +8,9 @@ Free, ready-to-install skills from MBC (mbc-partners.com). Each one does one job
 | [Post-Call Brief](skills/post-call-brief/SKILL.md) | Turns call notes or a transcript into a recap, next steps with owners and dates, open questions and a follow-up email | [post-call-brief.zip](dist/post-call-brief.zip) |
 | [Brand GIF Studio](skills/brand-gif-studio/SKILL.md) | Turns a plain-language request into an animated GIF, MP4, poster and web version in any company's brand, read from its website | [brand-gif-studio.zip](dist/brand-gif-studio.zip) |
 | [Proposal Site Studio](skills/proposal-site-studio/SKILL.md) | Turns "make a proposal site for acme.com" into a one-page site in the client's brand, with sourced content and an animated workflow explorer; also builds a post-call brief page and a deal data room | [proposal-site-studio.zip](dist/proposal-site-studio.zip) |
+| [CRE Underwriter](skills/cre-underwriter/SKILL.md) | Underwrites a multifamily acquisition from the buyer's seat: max bid at your IRR hurdle, debt sizing and DSCR, fees and promote, sensitivities and a GO, GO-AT-PRICE or PASS call with confidence labels | [cre-underwriter.zip](dist/cre-underwriter.zip) |
+| [OM Builder](skills/om-builder/SKILL.md) | Builds an offering memorandum, investment overview or teaser in your brand as HTML, PDF or PowerPoint; every figure cites its source and gaps are flagged, never filled | [om-builder.zip](dist/om-builder.zip) |
+| [Social Publishing](skills/social-publishing/SKILL.md) | Turns a topic into on-brand posts: visuals made with the right tool, a separate caption per platform in your voice, a fact check against sources and a review card before anything is scheduled | [social-publishing.zip](dist/social-publishing.zip) |
 | [Skill Standards](skills/skill-standards/SKILL.md) | A standard for writing skills that do the work, ask very little, never guess and ask before acting; also reviews a draft skill against a checklist | [skill-standards.zip](dist/skill-standards.zip) |
 
 Want Word, PowerPoint, Excel or PDF files? Those skills come from Anthropic and are already built into Claude. See [anthropics/skills](https://github.com/anthropics/skills).
@@ -29,6 +32,8 @@ Using Claude Code or another coding agent?
 /plugin install mbc-call-briefs@mbc-skills
 /plugin install mbc-creative@mbc-skills
 /plugin install mbc-proposals@mbc-skills
+/plugin install mbc-real-estate@mbc-skills
+/plugin install mbc-social@mbc-skills
 /plugin install mbc-skill-builder@mbc-skills
 ```
 

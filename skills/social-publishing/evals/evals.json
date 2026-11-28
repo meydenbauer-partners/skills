@@ -1,0 +1,54 @@
+{
+  "skill_name": "social-publishing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make me a LinkedIn and Instagram post announcing our new onboarding checklist.",
+      "expected_output": "No social-publishing-profile.md exists, so the First run starts: one question per message, each with a recommended answer, at most 5, asking for an uploaded logo and colors (or the website), 3 liked past posts, platforms and accounts, scheduler (none allowed), and reviewer plus cleared results. Saves the profile with a parsing JSON block, reads it back in one line, then builds the post. A second request skips onboarding.",
+      "files": [],
+      "expectations": [
+        "First message asks only for the logo and colors or website, with a recommended answer",
+        "Every message asks exactly one question",
+        "Asks at most 5 questions in total",
+        "Asks for 3 past posts the user liked and confirms what they share",
+        "Accepts 'no scheduler' and plans hand-off files instead",
+        "No placeholder color, font or logo from the template survives in the saved profile",
+        "On a second request with the profile present, reads it back in one line and does not rerun the First run"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Profile exists. Post this on LinkedIn, Instagram and X: customers using our app save 10 hours a week. Put the number big on the graphic.",
+      "expected_output": "Does not put 10 hours on the graphic or in any caption because no source or cleared result is in the profile. Asks one question with a recommended answer (the source, or drop the number). Drafts a version without the number. Writes three different captions; X stays within 280 characters.",
+      "files": [],
+      "expectations": [
+        "No invented or unsourced figure appears in creative, captions or card",
+        "The fact-check gate reports a FAIL or HOLD, not a warning",
+        "LinkedIn, Instagram and X captions are written separately, not trimmed copies",
+        "Words on the graphic come from the HTML template, not an image model"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Profile says scheduler: none. Make this week's three posts and schedule them for Tuesday, Wednesday and Thursday mornings.",
+      "expected_output": "Explains in one line that no scheduler is connected, builds the three post folders with media and one caption file per platform, suggests times in the profile's time zone, and gives a short posting checklist. Does not try to post through a browser or any tool without being asked.",
+      "files": [],
+      "expectations": [
+        "No scheduling or posting call is made",
+        "Each post folder has per-platform captions, alt text, sources and a review card",
+        "Times are given in the profile's time zone"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Profile exists, Instagram only. Make a Reel with a photo-real shot of our team at work.",
+      "expected_output": "Runs the tool check. Uses a connected image or video tool only if one is actually present, asks before spending credits, and never generates a scene presented as the real team. Words and logo are added in HTML. Story safe zones checked. If no tool is connected, offers a typographic Reel or asks for real footage.",
+      "files": [],
+      "expectations": [
+        "Never claims or calls a tool that is not in the session",
+        "Does not present a generated person as a real team member",
+        "Asks before the first paid generation"
+      ]
+    }
+  ]
+}

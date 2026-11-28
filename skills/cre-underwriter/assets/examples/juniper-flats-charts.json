@@ -1,0 +1,243 @@
+{
+ "charts": [
+  {
+   "type": "price_irr",
+   "file": "price_irr.png",
+   "title": "What Juniper Flats is worth to a GP buyer (fictional)",
+   "subtitle": "Project levered IRR before promote, by price. Green: clears 15%. Amber: 10% to 15%. Red: below 10%",
+   "prices": [
+    9000000.0,
+    9250000.0,
+    9500000.0,
+    9750000.0,
+    10000000.0,
+    10250000.0,
+    10500000.0,
+    10750000.0,
+    11000000.0,
+    11250000.0,
+    11500000.0,
+    11750000.0,
+    12000000.0,
+    12250000.0,
+    12500000.0,
+    12750000.0,
+    13000000.0,
+    13250000.0,
+    13500000.0,
+    13750000.0,
+    14000000.0,
+    14250000.0,
+    14500000.0,
+    14750000.0,
+    15000000.0
+   ],
+   "series": [
+    {
+     "name": "Sponsor case",
+     "style": "muted",
+     "irr": [
+      0.276511,
+      0.264683,
+      0.253062,
+      0.241631,
+      0.230379,
+      0.219291,
+      0.208355,
+      0.197562,
+      0.186899,
+      0.176356,
+      0.165923,
+      0.155591,
+      0.14535,
+      0.135192,
+      0.125107,
+      0.115087,
+      0.105125,
+      0.09521,
+      0.085336,
+      0.075494,
+      0.065676,
+      0.055874,
+      0.046079,
+      0.036283,
+      0.026478
+     ]
+    },
+    {
+     "name": "Rebased case",
+     "style": "base",
+     "irr": [
+      0.23889,
+      0.2268,
+      0.214895,
+      0.203162,
+      0.191585,
+      0.180152,
+      0.16885,
+      0.157667,
+      0.146591,
+      0.135611,
+      0.124716,
+      0.113894,
+      0.103137,
+      0.092432,
+      0.081771,
+      0.071142,
+      0.060535,
+      0.049939,
+      0.039345,
+      0.028741,
+      0.018117,
+      0.00746,
+      -0.003242,
+      -0.014,
+      -0.024828
+     ]
+    },
+    {
+     "name": "Market evidence",
+     "style": "primary",
+     "irr": [
+      0.204978,
+      0.192559,
+      0.180304,
+      0.168198,
+      0.156226,
+      0.144372,
+      0.132625,
+      0.12097,
+      0.109393,
+      0.097883,
+      0.086426,
+      0.07501,
+      0.063622,
+      0.052248,
+      0.040877,
+      0.029494,
+      0.018086,
+      0.006638,
+      -0.004864,
+      -0.016437,
+      -0.028097,
+      -0.039862,
+      -0.051751,
+      -0.063785,
+      -0.075988
+     ]
+    }
+   ],
+   "hurdles": [
+    0.15,
+    0.2
+   ],
+   "zones": [
+    [
+     0.15,
+     "good"
+    ],
+    [
+     0.1,
+     "warn"
+    ]
+   ],
+   "markers": [
+    {
+     "x": 13200000,
+     "label": "Proposed 13.2M"
+    },
+    {
+     "x": 14500000,
+     "label": "Ask 14.5M"
+    }
+   ],
+   "source": "Source: gp_underwrite.py on the fictional Juniper Flats inputs. Illustrative only."
+  },
+  {
+   "type": "waterfall",
+   "file": "noi_bridge.png",
+   "title": "Which NOI is real: T-12 to Year 1 (fictional)",
+   "start": {
+    "label": "T-12 NOI",
+    "value": 740000
+   },
+   "steps": [
+    {
+     "label": "Renovation premium on first 40 units",
+     "value": 84000
+    },
+    {
+     "label": "Loss-to-lease burn-off",
+     "value": 31000
+    },
+    {
+     "label": "Vacancy improvement to 6%",
+     "value": 18000
+    },
+    {
+     "label": "Utility reimbursement program",
+     "value": 27000
+    },
+    {
+     "label": "Management fee reset",
+     "value": -6000
+    },
+    {
+     "label": "Property tax reassessed on sale",
+     "value": -38000
+    },
+    {
+     "label": "Insurance renewal",
+     "value": -9000
+    },
+    {
+     "label": "Repairs and maintenance normalized",
+     "value": 13000
+    }
+   ],
+   "end_label": "Year 1 NOI",
+   "source": "Source: sponsor pro forma bridge (fictional), tag S."
+  },
+  {
+   "type": "hbar",
+   "file": "rent_evidence.png",
+   "title": "Renovated 2x1 rent: evidence vs the underwriting (fictional)",
+   "subtitle": "Monthly effective rent. Teal: supported. Amber: above the comp midpoint",
+   "unit": "usd0",
+   "items": [
+    {
+     "label": "Comp A, renovated 2x1 (V)",
+     "value": 1495,
+     "tone": "good"
+    },
+    {
+     "label": "Comp B, renovated 2x1 (V)",
+     "value": 1540,
+     "tone": "good"
+    },
+    {
+     "label": "Comp C, renovated 2x1 (U)",
+     "value": 1610,
+     "tone": "neutral"
+    },
+    {
+     "label": "Market evidence case",
+     "value": 1529,
+     "tone": "good"
+    },
+    {
+     "label": "Sponsor pro forma",
+     "value": 1555,
+     "tone": "warn"
+    }
+   ],
+   "refs": [
+    {
+     "value": 1530,
+     "label": "Comp midpoint 1,530"
+    }
+   ],
+   "source": "Source: fictional Millbrook market file, comps retrieved for the example. V = verified, U = unverified."
+  }
+ ]
+}

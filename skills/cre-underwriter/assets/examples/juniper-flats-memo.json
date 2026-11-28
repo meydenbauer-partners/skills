@@ -1,0 +1,295 @@
+{
+ "_readme": "FICTIONAL WORKED EXAMPLE of the memo JSON that scripts/build_docx.py renders. Every name and number is invented; the figures match gp_underwrite.py run on juniper-flats-input.json (sponsor case) and juniper-flats-market-input.json (market-evidence case). Build: python3 scripts/charts.py assets/examples/juniper-flats-charts.json --out-dir charts, then python3 scripts/build_docx.py assets/examples/juniper-flats-memo.json --out memo.docx. Chart paths below are relative to this file's folder, so run charts.py with --out-dir assets/examples/charts or edit the paths.",
+ "brand": {
+  "firm_name": "Example Capital (fictional)",
+  "accent": "2E6B8A"
+ },
+ "eyebrow": "GP underwriting memo",
+ "prepared_for": "Prepared for the investment committee, Example Capital (fictional)",
+ "date": "Mar 2, 2027",
+ "title": "Juniper Flats Apartments",
+ "subtitle": "Market: Millbrook, Lakeview County (fictional metro). GP-buyer view. 1500 Example Parkway, 96 units, built 1979. Every name, number and source in this memo is invented to show the format.",
+ "footer": "Juniper Flats Apartments (fictional example)",
+ "verdict": {
+  "tone": "conditional",
+  "label": "Verdict",
+  "text": "**GO-AT-PRICE: max bid USD 10.13M at a 15% levered IRR on the market-evidence case; walk away above it. PASS at the USD 13.2M proposed price (confidence 80%).** The sponsor's plan needs every renovated unit to hit the full premium and a 6.25% exit; local comps support about 85% of the premium and a 6.50% to 7.00% exit band."
+ },
+ "kpis": [
+  {
+   "value": "USD 10.13M",
+   "label": "Max bid, 15% levered IRR (market evidence)",
+   "tone": "accent",
+   "confidence": "75%"
+  },
+  {
+   "value": "USD 9.10M",
+   "label": "Max bid, 20% levered IRR",
+   "tone": "primary",
+   "confidence": "75%"
+  },
+  {
+   "value": "0.9% to 9.7%",
+   "label": "Levered IRR at the USD 13.2M proposed price",
+   "tone": "red",
+   "confidence": "85%"
+  },
+  {
+   "value": "5.6%",
+   "label": "Going-in cap on T-12 NOI",
+   "tone": "amber",
+   "confidence": "95%"
+  }
+ ],
+ "sections": [
+  {
+   "heading": "0. Intake gate",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Input",
+      "Found",
+      "File and location",
+      "Note"
+     ],
+     "rows": [
+      [
+       "Offering memorandum",
+       "yes",
+       "Fictional OM, pp. 1 to 30",
+       "Broker NOI p. 14"
+      ],
+      [
+       "T-12",
+       "yes",
+       "T12 tab",
+       "Jan 2026 to Dec 2026"
+      ],
+      [
+       "Rent roll",
+       "yes",
+       "RentRoll tab",
+       "96 units"
+      ],
+      [
+       "Sponsor model",
+       "yes",
+       "Inputs, ProForma, Capex tabs",
+       "Rate differs from term sheet"
+      ],
+      [
+       "Debt terms",
+       "yes",
+       "Term sheet pp. 1 to 2",
+       "DSCR and debt yield minimums not stated (tag A)"
+      ]
+     ],
+     "widths_in": [
+      1.7,
+      0.7,
+      2.4,
+      2.2
+     ]
+    },
+    {
+     "type": "paragraph",
+     "text": "Scope: full GP underwriting. Assumptions adopted to proceed: DSCR minimum 1.25x and debt yield minimum 8.0% (tag A), 15% levered IRR target with 20% also shown (tag A until confirmed)."
+    }
+   ]
+  },
+  {
+   "heading": "1. Executive summary",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Key number",
+      "Value",
+      "Tag"
+     ],
+     "rows": [
+      [
+       "Proposed price",
+       "13,200,000",
+       "S"
+      ],
+      [
+       "Max bid at 15%, market-evidence case",
+       "10,131,010",
+       "D, target A"
+      ],
+      [
+       "Levered IRR at proposed: sponsor / rebased / market evidence",
+       "9.7% / 5.2% / 0.9%",
+       "D"
+      ],
+      [
+       "Year 1 DSCR, market-evidence case",
+       "1.21x",
+       "D"
+      ],
+      [
+       "Development spread, market-evidence case",
+       "-18 bps",
+       "D"
+      ]
+     ],
+     "widths_in": [
+      3.6,
+      2.2,
+      1.2
+     ]
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "**The sponsor's own model returns 9.7%, not the 13.8% the OM prints (confidence 85%).** The OM figure does not reconcile to the model's cash flows; see section 12.",
+      "**The renovation premium is the swing (confidence 75%).** Renovated 2x1 comps sit near 1,530 effective; the sponsor underwrites 1,555. At 85% of the premium and a 6.75% exit, levered IRR at the proposed price falls to 0.9%.",
+      "**What flips it:** at USD 10.13M the market-evidence case clears 15%; the full sponsor premium plus a 6.25% exit would clear 15% up to USD 11.89M."
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "1b. Key judgments and confidence",
+   "blocks": [
+    {
+     "type": "table",
+     "columns": [
+      "Judgment",
+      "Confidence",
+      "What would change it"
+     ],
+     "rows": [
+      [
+       "PASS at 13.2M, GO at or below 10.13M",
+       {
+        "text": "80%",
+        "tone": "ok"
+       },
+       "Signed renovated leases above 1,555"
+      ],
+      [
+       "Exit cap 6.50% to 7.00% for this vintage",
+       {
+        "text": "75%",
+        "tone": "ok"
+       },
+       "Two dated local sales under 6.25%"
+      ],
+      [
+       "Opex runs 5% above the sponsor",
+       {
+        "text": "70%",
+        "tone": "ok"
+       },
+       "A bound insurance quote and the manager's budget"
+      ],
+      [
+       "Entry cap 5.6% on trailing NOI",
+       {
+        "text": "95%",
+        "tone": "good"
+       },
+       "A restated T-12"
+      ]
+     ],
+     "widths_in": [
+      3.0,
+      1.1,
+      2.9
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "3. NOI bridge",
+   "blocks": [
+    {
+     "type": "image",
+     "path": "charts/noi_bridge.png",
+     "caption": "Sponsor bridge from T-12 to Year 1 NOI, tag S. Ties with zero residual.",
+     "width_in": 7.0
+    }
+   ]
+  },
+  {
+   "heading": "6 and 7. Project returns and max bid",
+   "blocks": [
+    {
+     "type": "image",
+     "path": "charts/price_irr.png",
+     "caption": "Levered IRR before promote by price, three cases. Source: gp_underwrite.py on the fictional inputs.",
+     "width_in": 7.0
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Case",
+      "Levered IRR at 13.2M",
+      "Max bid at 15%",
+      "Max bid at 20%"
+     ],
+     "rows": [
+      [
+       "Sponsor case",
+       "9.7%",
+       "11,886,220",
+       "10,693,252"
+      ],
+      [
+       "Rebased case (opex +5%, exit +25 bps)",
+       "5.2%",
+       "10,922,806",
+       "9,817,949"
+      ],
+      [
+       "Market evidence (decision case)",
+       "0.9%",
+       "10,131,010",
+       "9,099,793"
+      ]
+     ],
+     "bold_rows": [
+      2
+     ],
+     "heat": {
+      "cols": [
+       1
+      ],
+      "good_at": 0.15,
+      "ok_at": 0.1
+     },
+     "note": "Heat: green at or above the 15% target, amber 10% to 15%, red below 10%. All figures tag D; targets tag A."
+    }
+   ]
+  },
+  {
+   "heading": "10. Market evidence",
+   "blocks": [
+    {
+     "type": "image",
+     "path": "charts/rent_evidence.png",
+     "caption": "Renovated 2x1 effective rents. Only V comps support the verdict.",
+     "width_in": 7.0
+    }
+   ]
+  },
+  {
+   "heading": "13. Killer questions",
+   "blocks": [
+    {
+     "type": "numbered",
+     "items": [
+      "Which rate governs: 6.25% on term sheet p. 2 or 6.10% in Inputs!C16?",
+      "How does the OM's 13.8% levered IRR (p. 22) reconcile to the model's cash flows?",
+      "Provide signed leases for any renovated units to support 1,555 on the 2x1s (ProForma!C6).",
+      "Provide a bound insurance quote; the Year 1 renewal line (ProForma row 31) shows only 9,000 of increase."
+     ]
+    }
+   ]
+  }
+ ],
+ "disclaimer": "Fictional example. This memo is analysis, not investment, legal, tax or lending advice. Verify every figure against source documents before relying on it."
+}

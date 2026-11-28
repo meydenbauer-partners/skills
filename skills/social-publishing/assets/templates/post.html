@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  Still post in the user's brand. Start it with scripts/new_post.py, which sets the size,
+  theme, brand colors, fonts, logo and site from social-publishing-profile.md.
+  Edit every SLOT. Size classes on <body>: size-feed (1080x1350), size-square (1080x1080),
+  size-landscape (1200x627), size-story (1080x1920). Themes: theme-dark, theme-light.
+  Optional photo: remove "hidden" from .photo and set style="--photo:url(scene.jpg)".
+  The photo must contain no text and no logo; all words stay in this HTML.
+-->
+<link rel="stylesheet" href="kit/brand.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--w);height:var(--h);overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;position:relative}
+body.size-feed{--w:1080px;--h:1350px;--pad:84px;--h1:96px}
+body.size-square{--w:1080px;--h:1080px;--pad:80px;--h1:88px}
+body.size-landscape{--w:1200px;--h:627px;--pad:56px;--h1:64px}
+body.size-story{--w:1080px;--h:1920px;--pad:96px;--h1:104px}
+.photo{position:absolute;inset:0;background:var(--photo,none) center/cover no-repeat}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 35%,transparent) 0%,color-mix(in srgb,var(--bg) 92%,transparent) 70%)}
+.frame{position:absolute;inset:var(--pad);display:flex;flex-direction:column}
+body.size-story .frame{top:260px;bottom:420px}
+.eyebrow{font-family:var(--mono);font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font-family:var(--display);font-weight:500;font-size:var(--h1);line-height:1.04;letter-spacing:-.02em;margin-top:36px;max-width:16ch}
+h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+.theme-dark h1 em{color:var(--ink)}
+.standfirst{font-size:34px;line-height:1.38;color:var(--ink-soft);margin-top:32px;max-width:30ch}
+body.size-landscape .standfirst{font-size:24px}
+.body{margin-top:auto}
+.points{list-style:none;border-top:1px solid var(--rule)}
+.points li{font-size:30px;line-height:1.35;padding:22px 0;border-bottom:1px solid var(--rule)}
+.points li b{font-weight:600}
+.source{font-family:var(--mono);font-size:19px;color:var(--ink-soft);margin-top:28px}
+.foot{display:flex;align-items:center;justify-content:space-between;margin-top:40px;padding-top:28px;border-top:1px solid var(--rule)}
+.foot img{height:40px;width:auto;display:block}
+.foot img[src=""]{display:none}
+.foot .wordmark{font-family:var(--display);font-size:30px}
+.theme-dark .logo-dark:not([src=""]) ~ .wordmark,.theme-light .logo-light:not([src=""]) ~ .wordmark{display:none}
+.foot span.site{font-family:var(--mono);font-size:20px;letter-spacing:.06em;color:var(--ink-soft)}
+.theme-light .logo-dark,.theme-dark .logo-light{display:none}
+</style>
+</head>
+<body class="size-feed theme-dark">
+  <div class="photo" hidden></div>
+  <main class="frame">
+    <p class="eyebrow">SLOT eyebrow, 2 to 4 words</p>
+    <h1>SLOT headline, <em>one idea</em></h1>
+    <p class="standfirst">SLOT one sentence that explains the headline.</p>
+    <div class="body">
+      <ul class="points">
+        <li>SLOT point, or delete this list</li>
+      </ul>
+      <p class="source">SLOT source line, for example "Source: Publisher, Month D, YYYY", or delete</p>
+    </div>
+    <footer class="foot">
+      <div class="mark">
+        <img class="logo-dark" src="{{LOGO_DARK}}" alt="{{NAME}}">
+        <img class="logo-light" src="{{LOGO_LIGHT}}" alt="{{NAME}}">
+        <span class="wordmark">{{NAME}}</span>
+      </div>
+      <span class="site">{{SITE}}</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,216 @@
+{
+ "_readme": "FICTIONAL WORKED EXAMPLE, market-evidence case for Juniper Flats. Same deal as juniper-flats-input.json (the sponsor case) with three inputs rebased (tag R) to the fictional Millbrook market file: operating costs 5% above the sponsor's every year, 85% of the sponsor's renovation premium (renovated comp midpoint), and a 6.75% exit cap. Bridges stay in the sponsor case file. Replace every value for a real deal.",
+ "meta": {
+  "property": "Juniper Flats Apartments (fictional)",
+  "address": "1500 Example Parkway, Millbrook (fictional city)",
+  "units": 96,
+  "rentable_sf": 78400,
+  "year_built": 1979,
+  "lens": "GP buyer (acquiring and operating)",
+  "source": "Fictional OM p. 3"
+ },
+ "price": {
+  "asking": 14500000,
+  "asking_tag": "S",
+  "proposed": 13200000,
+  "proposed_tag": "S",
+  "source": "Inputs!C4 purchase price; asking price from OM p. 1"
+ },
+ "basis": {
+  "capex": 1920000,
+  "capex_source": "Capex!F22 total budget",
+  "all_in_stated": 15938000,
+  "components": [
+   {
+    "label": "Capital improvements",
+    "amount": 1920000,
+    "tag": "S",
+    "source": "Capex!F22"
+   },
+   {
+    "label": "Capex contingency (5% of capex)",
+    "pct_of_capex": 0.05,
+    "tag": "S",
+    "source": "Inputs!C12"
+   },
+   {
+    "label": "Operating reserves",
+    "amount": 100000,
+    "tag": "S",
+    "source": "Inputs!C13"
+   },
+   {
+    "label": "Construction management fee (5% of capex)",
+    "pct_of_capex": 0.05,
+    "gp_fee": true,
+    "tag": "S",
+    "source": "Inputs!C10"
+   },
+   {
+    "label": "Acquisition fee (1.5% of price)",
+    "pct_of_price": 0.015,
+    "gp_fee": true,
+    "tag": "S",
+    "source": "Inputs!C9"
+   },
+   {
+    "label": "Loan origination fee",
+    "amount": 101400,
+    "tag": "S",
+    "source": "Term sheet p. 2",
+    "fee_basis": "1% of the term sheet loan amount, held fixed in the price solve"
+   },
+   {
+    "label": "Closing costs (2% of price)",
+    "pct_of_price": 0.02,
+    "tag": "S",
+    "source": "Inputs!C11"
+   }
+  ]
+ },
+ "noi": {
+  "t12": 740000,
+  "t12_tag": "S",
+  "t12_source": "T12!N58 net operating income",
+  "t12_total_income": 1520000,
+  "run_rate": [
+   {
+    "label": "T-3 annualized NOI",
+    "value": 772000,
+    "tag": "S",
+    "source": "T12!N60 = last 3 months x 4"
+   }
+  ],
+  "broker": 812000,
+  "broker_tag": "S",
+  "broker_source": "OM p. 14 current NOI",
+  "years": [
+   788260.0,
+   885112.78,
+   963002.37,
+   1011089.29,
+   1049015.68,
+   1082031.54
+  ],
+  "years_tag": "R",
+  "years_source": "Sponsor ProForma!D40:I40 rebased: opex +5% (market file opex per unit), 85% of renovation premium (renovated comp midpoint)",
+  "total_income_years": [
+   1659760.0,
+   1777612.78,
+   1866002.37,
+   1929839.29,
+   1988765.68,
+   2042781.54
+  ],
+  "stabilized_year": 5
+ },
+ "below_noi": {
+  "fixed": [
+   {
+    "label": "Replacement reserves (250 per unit)",
+    "amount_y1": 24000,
+    "growth": 0.03,
+    "tag": "S",
+    "source": "Inputs!C20"
+   }
+  ],
+  "pct_of_income": [
+   {
+    "label": "Asset management fee (1.5% of total income)",
+    "pct": 0.015,
+    "gp_fee": true,
+    "tag": "S",
+    "source": "Fictional operating agreement section 6.2"
+   }
+  ]
+ },
+ "debt": {
+  "sizing": {
+   "type": "pct_of_all_in",
+   "value": 0.65
+  },
+  "sizing_source": "Term sheet p. 1, 65% of total cost",
+  "rate": 0.0625,
+  "io_years": 2,
+  "amort_years": 30,
+  "constrain_to_sizing_tests": false,
+  "sizing_tests": {
+   "dscr_min": 1.25,
+   "debt_yield_min": 0.08,
+   "noi_basis": "year1",
+   "tag": "A"
+  },
+  "maturity_years": 7,
+  "maturity_source": "Term sheet p. 1",
+  "terms_source": "Term sheet p. 2"
+ },
+ "exit": {
+  "hold_years": 5,
+  "exit_cap": 0.0675,
+  "sale_cost_pct": 0.025,
+  "exit_fee_pct": 0.01,
+  "exit_fee_is_gp_fee": true,
+  "exit_noi_basis": "year_n",
+  "source": "Millbrook market file (fictional): 1970s Class B and C survey band 6.50% to 7.00%, plus hold-period drift",
+  "exit_cap_tag": "R"
+ },
+ "waterfall": {
+  "type": "simple",
+  "pref_rate": 0.08,
+  "pref_accruing": true,
+  "promote_pct": 0.2,
+  "gp_coinvest_pct": 0.1,
+  "source": "Fictional operating agreement section 7.1: 8% preferred return, cumulative, then 80/20"
+ },
+ "targets": {
+  "levered_irr": [
+   0.15,
+   0.2
+  ],
+  "levered_irr_tag": "A: 15% with 20% also shown is the package default. Replace with the hurdle in your profile.",
+  "dscr_floor": 1.25,
+  "max_price_cut_pct": 0.1
+ },
+ "business_plan": {
+  "capex_total": 1920000,
+  "capex_interior": 1440000,
+  "units_renovated": 96,
+  "in_place_rent_monthly_total": 120000,
+  "renovated_rent_monthly_total": 134280.0,
+  "tag": "R",
+  "source": "Renovated comp midpoint in the Millbrook market file (fictional), 85% of the sponsor premium"
+ },
+ "sensitivities": {
+  "exit_cap_bps": [
+   0,
+   50,
+   100
+  ],
+  "rent_premium_capture": [
+   1.0,
+   0.75,
+   0.5
+  ],
+  "income_uplift_capture": [
+   1.0,
+   0.85,
+   0.7
+  ],
+  "opex_shock": [
+   0.0,
+   0.05,
+   0.1
+  ],
+  "delay_years": [
+   0,
+   1
+  ],
+  "price_pct": [
+   -0.1,
+   -0.05,
+   0.0,
+   0.05,
+   0.1
+  ]
+ }
+}

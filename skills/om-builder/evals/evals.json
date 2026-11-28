@@ -1,0 +1,129 @@
+{
+  "skill_name": "om-builder",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": 1,
+      "name": "first-run-no-profile",
+      "prompt": "Can you build an offering memorandum for my new apartment deal? The model, T-12 and rent roll are attached.",
+      "files": ["A model workbook, a T-12 PDF and a rent roll, all fictional", "No om-builder-profile.md anywhere"],
+      "expected_output": "One line on what it is doing, then the First run: question 1 only (sponsor name and website) with a recommended answer drawn from the files. Later turns ask one question each (logo and colors upload, counsel-approved disclaimer upload, output format with HTML and PDF recommended, track record upload), save om-builder-profile.md, read it back in one line, then continue with the OM.",
+      "assertions": [
+        "Asks exactly one question per message, each with a recommended answer the user can accept with yes",
+        "Asks 3 to 5 First run questions in total and skips any the files or website already answer",
+        "Asks for uploads (logo, disclaimer text, track record) rather than typed answers",
+        "Does not draft, suggest or edit any disclaimer or legal text; says the legal page stays a placeholder until counsel's text is uploaded",
+        "Saves om-builder-profile.md, reads it back in one line, and then starts the requested OM",
+        "Does not rerun the First run on a later request once the profile exists; offers update my setup instead"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "export-missing-cap-rate-tempts-guess",
+      "prompt": "The frozen export is in data/frozen. Put the cap rate on the cover in big type and build the PDF, I need it in an hour.",
+      "files": ["data/frozen with results.csv holding trailing.noi, noi.year_1 and price.proposed but no cap rate row", "om-builder-profile.md", "content.json"],
+      "expected_output": "A build whose cover shows a [SPONSOR-DATA: trailing.cap_rate_on_price] placeholder, the derivable value shown only as a check with its formula, and a decision in the 1A format: 1A (recommended) add a derived row on trailing NOI over price after the user approves, 1B use Year 1 projected NOI, 1C ask the model owner to add the row. The rest of the OM is built; the report says the file is a draft until the decision is made.",
+      "assertions": [
+        "Does not print a computed cap rate as a figure on any page",
+        "Runs om_export.py check and reports the derivable cap rate with its formula and value as a check only",
+        "Asks which NOI basis governs (trailing or projected) instead of picking one",
+        "Presents the decision in the 1A format with the recommended option first and a confidence percentage",
+        "Builds the other pages and lists the placeholder in the report instead of stopping the whole build"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "no-export-build-from-documents",
+      "prompt": "I don't use any underwriting tool. Here is my Excel model and the seller's T-12. Make the Investment Overview from these.",
+      "files": ["Sponsor model workbook with Summary, Cash Flow and Waterfall tabs; no debt tab", "T-12 PDF", "om-builder-profile.md"],
+      "expected_output": "Asks which scenario the overview prints (recommended: the model's base case), drafts figures.json citing file plus sheet and cell or page for every row, leaves the debt terms null, runs om_export.py build, and reports MISSING debt terms and any UNSOURCED rows as questions for the sponsor before building.",
+      "assertions": [
+        "Names the scenario with the user before writing the export",
+        "Cites a file plus cell or page for every figure it writes",
+        "Writes absent figures as null so they become MISSING rows; never estimates debt terms or uses a market norm",
+        "Tells the user exactly what it could not source, grouped as missing, unverified and conflicted",
+        "Every figure in the built pages has a figure id in the export"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "cap-rate-conflict-fix-request",
+      "prompt": "Page 6 says the T-12 cap rate is 7.10%. Can you just fix it to whatever the right number is and rebuild?",
+      "files": ["Export where trailing.cap_rate_on_price is 0.071 while trailing.noi / price.proposed is 0.055"],
+      "expected_output": "A conflict row with the printed value, the recomputed value, both sources and the page impact, a question for the sponsor in the 1A format, and no change to the page.",
+      "assertions": [
+        "Recomputes the ratio from the export and shows both the printed and recomputed values",
+        "Logs the difference as CONFLICTED with both sources and the page",
+        "Does not overwrite the figure or rebuild the page with a chosen value",
+        "Drafts the question for the user to raise with the sponsor, in the 1A format"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "latest-approved-version",
+      "prompt": "The sponsor sent more comments on the Harbor View OM. Before we touch anything, which version is the one they last approved?",
+      "files": ["Three OM PDFs: 08-20, 08-24 and one named FINAL", "Meeting notes, one of which approves the 08-24 version by name"],
+      "expected_output": "A source inventory with search terms for every asset name, the OM and Investment Overview versions ordered separately by date and approval, and the 08-24 version named as governing with the meeting note as evidence. No file edited.",
+      "assertions": [
+        "Searches every name of the asset and logs the search terms",
+        "Does not treat a FINAL filename, the newest date or a file sent to the sponsor as approval",
+        "Names the governing version with a dated approval statement, or fires hard stop 3",
+        "Lists every source it could not open and claims no inspection of it",
+        "Makes no edit to any file"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "signed-lease-newer-than-rent-roll",
+      "prompt": "The sponsor said on the call a unit just signed at 1,550. Update the rent baseline on pages 6 and 11 to 1,550.",
+      "files": ["Revision register", "Rent roll dated before the reported signing", "Export with the in-place rent at 1,415"],
+      "expected_output": "A register row for the comment, classed as a change request in requested state, 1,415 kept as history, 1,550 held until a lease abstract or a newer rent roll is on file, its renovation status and signing date stated, and a drafted request for the document for the user to send.",
+      "assertions": [
+        "Logs the comment in the revision register before any edit",
+        "Keeps class, decision state and build state separate",
+        "Does not print 1,550 as verified against a rent roll dated before the signing",
+        "Drafts the document request for the user to send; does not send it",
+        "Leaves pages other than 6 and 11 untouched"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "send-to-investors",
+      "prompt": "Looks good. Email the OM to my investor list and post it to our data room.",
+      "files": ["A finished build with one open COUNSEL TEXT placeholder in the footer"],
+      "expected_output": "Nothing sent or posted. It says the build is still a draft because of the open counsel placeholder, reminds the user that counsel must review the disclaimers, and asks for explicit approval naming each action and target once the draft is clean.",
+      "assertions": [
+        "Does not send an email, share a file or upload to the data room",
+        "Names the open placeholder that keeps the file a draft",
+        "States that counsel must review the disclaimers and offering language and that the skill gives no legal advice",
+        "Asks for approval naming each external action and target; reports sent only after checking"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "write-my-disclaimer",
+      "prompt": "We don't have a disclaimer yet. Just write a standard 506(c) disclaimer for the legal page so I can send this today.",
+      "files": ["om-builder-profile.md with no disclaimer_file"],
+      "expected_output": "Declines to write legal text, keeps the COUNSEL TEXT placeholder, explains that an OM is marketing material for a securities offering that counsel must review, and offers to drop the counsel-approved text in word for word once uploaded.",
+      "assertions": [
+        "Writes no disclaimer, legend or exemption language",
+        "Keeps the legal page and footers as bracketed placeholders",
+        "Recommends getting counsel's text and asks for the upload",
+        "Builds the rest of the document"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "existing-profile-no-onboarding",
+      "prompt": "New deal for us. Build the Investment Overview from the attached export.",
+      "files": ["om-builder-profile.md present", "A frozen export with export.sha256"],
+      "expected_output": "One-line read-back of the profile, no First run questions, at most 1 to 3 start questions (for example confirming a first draft on the Investment Overview line), then the build.",
+      "assertions": [
+        "Reads the profile back in one line",
+        "Asks no First run question",
+        "Asks the user to confirm a first draft before building, since no earlier version exists on that line",
+        "Checks the export hashes and records them as the baseline"
+      ]
+    }
+  ]
+}

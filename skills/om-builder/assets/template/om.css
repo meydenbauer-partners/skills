@@ -1,0 +1,50 @@
+/* om-builder page template. Colors and fonts come from the sponsor profile as CSS variables.
+   One skeleton on every page: eyebrow, title, optional subtitle, content area, footer bar. */
+@page { size: 11in 8.5in; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #888; }
+body { font-family: var(--font-body); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 11in; height: 8.5in; position: relative; overflow: hidden; background: var(--paper);
+  margin: 0 auto 0.25in; page-break-after: always; break-after: page; padding: 0.6in 0.7in 0.9in; }
+.page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+@media print { html, body { background: none; } .page { margin: 0; } }
+.eyebrow { font-size: 10pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; margin: 0 0 6pt; }
+h1 { font-family: var(--font-heading); font-weight: 600; font-size: 28pt; line-height: 1.1; color: var(--primary); margin: 0 0 6pt; }
+.subtitle { font-size: 13pt; color: var(--muted); font-style: italic; margin: 0 0 14pt; }
+.content { position: absolute; left: 0.7in; right: 0.7in; top: 1.75in; bottom: 0.95in; }
+p { font-size: 11pt; line-height: 1.45; margin: 0 0 8pt; }
+ul { margin: 0 0 8pt 0; padding-left: 16pt; } li { font-size: 11pt; line-height: 1.4; margin-bottom: 4pt; }
+.footer { position: absolute; left: 0; right: 0; bottom: 0; height: 0.55in; background: var(--primary); color: var(--paper);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 0.7in; font-size: 7.5pt; }
+.footer .num { font-weight: 700; font-size: 9pt; }
+.footer .legend { max-width: 8.6in; line-height: 1.3; }
+.stats { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 12pt; margin-bottom: 16pt; }
+.stat { background: var(--card); border-top: 3pt solid var(--accent); padding: 12pt 12pt 10pt; }
+.stat .v { font-family: var(--font-heading); font-size: 22pt; color: var(--primary); font-weight: 600; line-height: 1.1; }
+.stat .l { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 4pt; }
+table { width: 100%; border-collapse: collapse; font-size: 10pt; margin-bottom: 10pt; }
+th { text-align: left; background: var(--primary); color: var(--paper); font-weight: 600; padding: 6pt 8pt; }
+td { padding: 6pt 8pt; border-bottom: 0.75pt solid var(--rule); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr:nth-child(even) td { background: var(--card); }
+.split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24pt; }
+.facts td:first-child { color: var(--muted); }
+.note { font-size: 8.5pt; color: var(--muted); }
+.source { position: absolute; bottom: 0; left: 0; font-size: 8pt; color: var(--muted); }
+.ph { background: #FFF1A8; color: #5A4300; outline: 1pt dashed #B08800; padding: 0 2pt; font-style: normal; }
+.img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.imgbox { height: 3.2in; overflow: hidden; background: var(--card); margin-bottom: 10pt; }
+/* dark pages */
+.dark { background: var(--primary); color: var(--paper); }
+.dark h1 { color: var(--paper); }
+.dark .subtitle { color: var(--paper); opacity: 0.85; }
+.dark .eyebrow { color: var(--accent); }
+.cover .hero { position: absolute; inset: 0; opacity: 0.28; }
+.cover .inner { position: absolute; left: 0.8in; right: 0.8in; bottom: 1.4in; }
+.cover h1 { font-size: 40pt; }
+.logo { max-height: 0.8in; max-width: 2.6in; }
+.cover .logo { position: absolute; top: 0.6in; left: 0.8in; }
+.back .inner { position: absolute; left: 0; right: 0; top: 2.6in; text-align: center; }
+.back .logo { margin: 0 auto 18pt; display: block; }
+.legal p { font-size: 9pt; line-height: 1.4; }
+.legal .content { columns: 2; column-gap: 24pt; }

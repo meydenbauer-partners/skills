@@ -1,0 +1,391 @@
+{
+ "_readme": "FICTIONAL WORKED EXAMPLE. Juniper Flats, its address, the city of Millbrook, the sponsor, the lender and every number below are invented to show the input shape for scripts/gp_underwrite.py and scripts/to_om_export.py. Replace every value for a real deal. Tags: S = sponsor-stated, R = rebased by you, D = derived, A = assumption to confirm. Sources point to fictional files (sponsor model tabs, OM pages) so the source pattern is visible.",
+ "meta": {
+  "property": "Juniper Flats Apartments (fictional)",
+  "address": "1500 Example Parkway, Millbrook (fictional city)",
+  "units": 96,
+  "rentable_sf": 78400,
+  "year_built": 1979,
+  "lens": "GP buyer (acquiring and operating)",
+  "source": "Fictional OM p. 3"
+ },
+ "price": {
+  "asking": 14500000,
+  "asking_tag": "S",
+  "proposed": 13200000,
+  "proposed_tag": "S",
+  "source": "Inputs!C4 purchase price; asking price from OM p. 1"
+ },
+ "basis": {
+  "capex": 1920000,
+  "capex_source": "Capex!F22 total budget",
+  "all_in_stated": 15938000,
+  "components": [
+   {
+    "label": "Capital improvements",
+    "amount": 1920000,
+    "tag": "S",
+    "source": "Capex!F22"
+   },
+   {
+    "label": "Capex contingency (5% of capex)",
+    "pct_of_capex": 0.05,
+    "tag": "S",
+    "source": "Inputs!C12"
+   },
+   {
+    "label": "Operating reserves",
+    "amount": 100000,
+    "tag": "S",
+    "source": "Inputs!C13"
+   },
+   {
+    "label": "Construction management fee (5% of capex)",
+    "pct_of_capex": 0.05,
+    "gp_fee": true,
+    "tag": "S",
+    "source": "Inputs!C10"
+   },
+   {
+    "label": "Acquisition fee (1.5% of price)",
+    "pct_of_price": 0.015,
+    "gp_fee": true,
+    "tag": "S",
+    "source": "Inputs!C9"
+   },
+   {
+    "label": "Loan origination fee",
+    "amount": 101400,
+    "tag": "S",
+    "source": "Term sheet p. 2",
+    "fee_basis": "1% of the term sheet loan amount, held fixed in the price solve"
+   },
+   {
+    "label": "Closing costs (2% of price)",
+    "pct_of_price": 0.02,
+    "tag": "S",
+    "source": "Inputs!C11"
+   }
+  ]
+ },
+ "noi": {
+  "t12": 740000,
+  "t12_tag": "S",
+  "t12_source": "T12!N58 net operating income",
+  "t12_total_income": 1520000,
+  "run_rate": [
+   {
+    "label": "T-3 annualized NOI",
+    "value": 772000,
+    "tag": "S",
+    "source": "T12!N60 = last 3 months x 4"
+   }
+  ],
+  "broker": 812000,
+  "broker_tag": "S",
+  "broker_source": "OM p. 14 current NOI",
+  "years": [
+   860000,
+   960000,
+   1040000,
+   1090000,
+   1130000,
+   1165000
+  ],
+  "years_tag": "S",
+  "years_source": "ProForma!D40:I40",
+  "total_income_years": [
+   1690000,
+   1810000,
+   1900000,
+   1965000,
+   2025000,
+   2080000
+  ],
+  "stabilized_year": 5,
+  "bridges": [
+   {
+    "from_label": "T-12 NOI",
+    "to_label": "Year 1 NOI",
+    "start": 740000,
+    "end": 860000,
+    "items": [
+     {
+      "label": "Renovation premium on first 40 units",
+      "amount": 84000,
+      "tag": "S",
+      "source": "ProForma row 8"
+     },
+     {
+      "label": "Loss-to-lease burn-off",
+      "amount": 31000,
+      "tag": "S",
+      "source": "ProForma row 9"
+     },
+     {
+      "label": "Vacancy improvement to 6%",
+      "amount": 18000,
+      "tag": "S",
+      "source": "ProForma row 11"
+     },
+     {
+      "label": "Utility reimbursement program",
+      "amount": 27000,
+      "tag": "S",
+      "source": "ProForma row 15"
+     },
+     {
+      "label": "Management fee reset",
+      "amount": -6000,
+      "tag": "S",
+      "source": "ProForma row 22"
+     },
+     {
+      "label": "Property tax reassessed on sale",
+      "amount": -38000,
+      "tag": "S",
+      "source": "ProForma row 30"
+     },
+     {
+      "label": "Insurance renewal",
+      "amount": -9000,
+      "tag": "S",
+      "source": "ProForma row 31"
+     },
+     {
+      "label": "Repairs and maintenance normalized",
+      "amount": 13000,
+      "tag": "S",
+      "source": "ProForma row 26"
+     }
+    ]
+   },
+   {
+    "from_label": "Year 1 NOI",
+    "to_label": "Year 5 stabilized NOI",
+    "start": 860000,
+    "end": 1130000,
+    "items": [
+     {
+      "label": "Renovation premium on remaining 56 units",
+      "amount": 117600,
+      "tag": "S",
+      "source": "ProForma row 8"
+     },
+     {
+      "label": "Rent growth 3% per year",
+      "amount": 165000,
+      "tag": "S",
+      "source": "ProForma row 7"
+     },
+     {
+      "label": "Other income growth",
+      "amount": 64400,
+      "tag": "S",
+      "source": "ProForma row 15"
+     },
+     {
+      "label": "Vacancy on higher rent",
+      "amount": -9000,
+      "tag": "S",
+      "source": "ProForma row 11"
+     },
+     {
+      "label": "Operating expense growth",
+      "amount": -68000,
+      "tag": "S",
+      "source": "ProForma row 35"
+     }
+    ]
+   }
+  ]
+ },
+ "below_noi": {
+  "fixed": [
+   {
+    "label": "Replacement reserves (250 per unit)",
+    "amount_y1": 24000,
+    "growth": 0.03,
+    "tag": "S",
+    "source": "Inputs!C20"
+   }
+  ],
+  "pct_of_income": [
+   {
+    "label": "Asset management fee (1.5% of total income)",
+    "pct": 0.015,
+    "gp_fee": true,
+    "tag": "S",
+    "source": "Fictional operating agreement section 6.2"
+   }
+  ]
+ },
+ "debt": {
+  "sizing": {
+   "type": "pct_of_all_in",
+   "value": 0.65
+  },
+  "sizing_source": "Term sheet p. 1, 65% of total cost",
+  "rate": 0.0625,
+  "io_years": 2,
+  "amort_years": 30,
+  "constrain_to_sizing_tests": false,
+  "sizing_tests": {
+   "dscr_min": 1.25,
+   "debt_yield_min": 0.08,
+   "noi_basis": "year1",
+   "tag": "A"
+  },
+  "maturity_years": 7,
+  "maturity_source": "Term sheet p. 1",
+  "terms_source": "Term sheet p. 2"
+ },
+ "exit": {
+  "hold_years": 5,
+  "exit_cap": 0.0625,
+  "sale_cost_pct": 0.025,
+  "exit_fee_pct": 0.01,
+  "exit_fee_is_gp_fee": true,
+  "exit_noi_basis": "year_n",
+  "source": "Inputs!C30:C33"
+ },
+ "waterfall": {
+  "type": "simple",
+  "pref_rate": 0.08,
+  "pref_accruing": true,
+  "promote_pct": 0.2,
+  "gp_coinvest_pct": 0.1,
+  "source": "Fictional operating agreement section 7.1: 8% preferred return, cumulative, then 80/20"
+ },
+ "targets": {
+  "levered_irr": [
+   0.15,
+   0.2
+  ],
+  "levered_irr_tag": "A: 15% with 20% also shown is the package default. Replace with the hurdle in your profile.",
+  "dscr_floor": 1.25,
+  "max_price_cut_pct": 0.1
+ },
+ "business_plan": {
+  "capex_total": 1920000,
+  "capex_interior": 1440000,
+  "units_renovated": 96,
+  "in_place_rent_monthly_total": 120000,
+  "renovated_rent_monthly_total": 136800,
+  "tag": "S",
+  "source": "RentRoll!H100 and ProForma!C8"
+ },
+ "sensitivities": {
+  "exit_cap_bps": [
+   0,
+   50,
+   100
+  ],
+  "rent_premium_capture": [
+   1.0,
+   0.75,
+   0.5
+  ],
+  "income_uplift_capture": [
+   1.0,
+   0.85,
+   0.7
+  ],
+  "opex_shock": [
+   0.0,
+   0.05,
+   0.1
+  ],
+  "delay_years": [
+   0,
+   1
+  ],
+  "price_pct": [
+   -0.1,
+   -0.05,
+   0.0,
+   0.05,
+   0.1
+  ]
+ },
+ "sponsor_stated": {
+  "levered_irr_total_equity": {
+   "value": 0.138,
+   "kind": "pct",
+   "source": "Fictional OM p. 22"
+  },
+  "unlevered_irr": {
+   "value": 0.085,
+   "kind": "pct",
+   "source": "Fictional OM p. 22"
+  },
+  "year1_dscr": {
+   "value": 1.35,
+   "kind": "x",
+   "source": "Fictional OM p. 23"
+  },
+  "exit_value": {
+   "value": 18080000,
+   "kind": "usd",
+   "source": "ProForma!H52"
+  }
+ },
+ "om_export": {
+  "_readme": "Fields only the OM export reads (scripts/to_om_export.py). The calculator ignores this block. Fictional.",
+  "default_source": "Juniper Flats sponsor model (fictional).xlsx",
+  "trailing_period": "Jan 2026 to Dec 2026",
+  "rent_schedule": [
+   {
+    "unit_type": "1x1",
+    "units": 48,
+    "in_place_rent": 1120,
+    "in_place_source": "RentRoll!H51",
+    "pro_forma_rent": 1295,
+    "pro_forma_source": "ProForma!C5",
+    "units_source": "RentRoll!B51"
+   },
+   {
+    "unit_type": "2x1",
+    "units": 48,
+    "in_place_rent": 1380,
+    "in_place_source": "RentRoll!H99",
+    "pro_forma_rent": 1555,
+    "pro_forma_source": "ProForma!C6",
+    "units_source": "RentRoll!B99"
+   }
+  ],
+  "renovation_scope": [
+   {
+    "group": "Unit interiors",
+    "units": 96,
+    "cost": 1440000,
+    "interior": true,
+    "source": "Capex!F10"
+   },
+   {
+    "group": "Roof and exterior",
+    "cost": 280000,
+    "source": "Capex!F15"
+   },
+   {
+    "group": "Amenities and common areas",
+    "cost": 200000,
+    "source": "Capex!F20"
+   }
+  ],
+  "known_conflicts": [
+   {
+    "ids": [
+     "debt.rate"
+    ],
+    "note": "Term sheet p. 2 shows 6.25%; the sponsor model Inputs!C16 shows 6.10%. This input carries the term sheet rate."
+   },
+   {
+    "ids": [
+     "sponsor.year1_dscr"
+    ],
+    "note": "The OM's 1.35x appears to use broker current NOI, not the Year 1 pro forma NOI."
+   }
+  ]
+ }
+}

@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Free Claude skills from MBC",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "plugins": [
     {
@@ -35,6 +35,25 @@
       "strict": false,
       "skills": [
         "./skills/proposal-site-studio"
+      ]
+    },
+    {
+      "name": "mbc-real-estate",
+      "description": "CRE Underwriter and OM Builder: underwrite multifamily deals and build sourced offering memorandums",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/cre-underwriter",
+        "./skills/om-builder"
+      ]
+    },
+    {
+      "name": "mbc-social",
+      "description": "Social Publishing: on-brand visuals and one caption per platform, fact-checked before anything is scheduled",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/social-publishing"
       ]
     },
     {

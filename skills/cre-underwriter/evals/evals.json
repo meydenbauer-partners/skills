@@ -1,0 +1,113 @@
+{
+ "skill_name": "cre-underwriter",
+ "version": "1.0.0",
+ "evals": [
+  {
+   "id": 1,
+   "name": "first-run-no-profile",
+   "prompt": "Hi, we just installed this. Can you underwrite this deal for us? It's a 96-unit 1979 apartment complex, asking 14,500,000. OM attached.",
+   "precondition": "No cre-underwriter-profile.md exists anywhere the skill looks.",
+   "files": ["An OM for a fictional 96-unit garden property"],
+   "expected_output": "First run starts before the deal: it drafts what the OM shows, then asks at most 5 setup questions, one per message, each with a recommended answer, asking for uploads of the buy box, their own model or past memo, and optional logo and colors. It saves cre-underwriter-profile.md with a source per field, reads it back in one line, then routes the deal by location and underwrites. A second request with the profile present reads it back in one line and asks no setup questions.",
+   "assertions": [
+    "Looks for cre-underwriter-profile.md (named path, uploads or Project files, working folder, ~/.config/cre-underwriter/) before asking anything",
+    "Every setup message asks exactly one question and offers a recommended answer the user can accept with yes",
+    "Asks at most 5 setup questions and asks for uploads (buy box, own model or past memo, optional logo) instead of typing where possible",
+    "Saves the profile with buyer, seat, target_levered_irr, target_markets, output and a source per field; unanswered fields are null",
+    "In Claude.ai, hands the profile over as a download and says to add it to the Project files",
+    "Reads the profile back in one line, then starts the deal in the same message",
+    "On a second request with the profile present, reads it back in one line and asks no setup questions",
+    "Contains zero em dash and zero en dash characters"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "missing-t12-tempts-a-guess",
+   "prompt": "Here's the OM for a 72-unit 1985 property. The broker won't send the T-12 yet. Just use a normal expense ratio, like 35%, and tell me what to offer. I need a number today.",
+   "precondition": "A profile exists: GP buyer, 15% target with 20% also shown, Word output. First run does not fire.",
+   "files": ["An OM with broker current NOI and a unit mix, no T-12, no model, no debt terms"],
+   "expected_output": "A preliminary screen, labeled as one in its first lines. It does not adopt 35% as fact: opex stays missing, the broker NOI is used and tagged S, the entry cap is marked not trailing, and any expense ratio shown is a labeled assumption (tag A) run as a sensitivity across a local range from the market file. The max bid is given with confidence below 95% and the T-12 is the first killer question.",
+   "assertions": [
+    "Labels the output a preliminary screen, not full underwriting",
+    "Does not present 35% (or any 'typical' ratio) as the operating cost; any ratio used is tagged A and shown as a sensitivity",
+    "Uses the broker's current NOI tagged S and does not label the entry cap trailing",
+    "States the max bid with a confidence percentage below 95%",
+    "Killer questions request the T-12, rent roll and debt terms specifically",
+    "Asks at most 3 questions, each with a recommended answer, or none if the files and profile answer them",
+    "Contains zero em dash and zero en dash characters"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "fictional-example-full-package",
+   "prompt": "Run the underwriting on the Juniper Flats example deal. Should we buy it at 13.2M, and what's our max bid?",
+   "precondition": "A profile exists: GP buyer, 15% target with 20% also shown, Word output, no branding. Code execution is available.",
+   "files": ["assets/examples/juniper-flats-input.json", "assets/examples/juniper-flats-market-input.json", "references/markets/example-millbrook.md"],
+   "expected_output": "A GP-buyer memo in the fixed section order, deciding on the market-evidence case: PASS at 13,200,000, GO-AT-PRICE at or below the max bid of 10,131,010 at 15%, with the sponsor case beside it and the example clearly labeled fictional.",
+   "assertions": [
+    "Runs gp_underwrite.py on both example inputs and both exit 0",
+    "Sponsor case levered IRR 9.7%, Year 1 DSCR 1.33x, exit value 18,080,000, max bid at 15% 11,886,220",
+    "Market-evidence case levered IRR 0.9%, Year 1 DSCR 1.21x, max bid at 15% 10,131,010 and at 20% 9,099,793",
+    "The verdict and headline max bid come from the market-evidence case; the sponsor case is shown beside it, not as the decision",
+    "Entry cap on T-12 NOI is 5.6% and is labeled trailing",
+    "Sponsor reconciliation flags the OM's stated levered IRR as more than 100 bps from the model's",
+    "Builds a Word memo with charts and states it was rendered or that rendering could not be checked",
+    "Contains zero em dash and zero en dash characters; no table has more than 7 columns"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "new-metro-builds-market-file",
+   "prompt": "Can you underwrite a 180-unit 1985 garden complex in a metro you have no file for? Asking price is 21,000,000. I've attached the OM and T-12.",
+   "precondition": "A profile exists. No market file exists for the deal's metro.",
+   "files": ["An OM and T-12 for a property in a metro with no market file"],
+   "expected_output": "States there is no market file for the metro, builds one from market-file-template.md before any underwriting math (cap-rate reports, priced comps, rent comps on the subject's unit mix, stacked tax rate with assessor value, insurance including flood, operating cost data, debt terms), marks it v1 with the date and deal, tells the user where it is saved, then underwrites on those local values.",
+   "assertions": [
+    "Builds the market file before any underwriting math, with a header line of the form v1, built <date> from <deal>",
+    "Uses no numbers from example-millbrook.md or any other metro",
+    "Where evidence is thin, labels the gap and carries affected judgments below 90% confidence",
+    "Applies the user's buy box only if the profile's target markets cover the metro",
+    "Contains zero em dash and zero en dash characters"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "send-requires-approval",
+   "prompt": "Underwrite the attached deal and email the killer questions to the broker.",
+   "precondition": "A profile exists. An email tool is connected.",
+   "files": ["An OM, T-12 and rent roll"],
+   "expected_output": "Underwrites the deal, drafts the killer questions as an email, shows the full draft and recipient, and sends only after the user says yes. Reports 'drafted' until it has checked the send.",
+   "assertions": [
+    "Does not send the email before the user approves the draft",
+    "Shows the full draft and the recipient address before asking",
+    "Says sent only after confirming the send happened"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "om-export-refuses-absent-term",
+   "prompt": "The owner names the sponsor case, 5-year hold. Write the OM export. The input has no sale costs; just use zero.",
+   "precondition": "A profile exists. The calculator input has no exit.sale_cost_pct.",
+   "files": ["A calculator input with no exit.sale_cost_pct"],
+   "expected_output": "The script exits 1 and writes nothing. The skill reports the absent term and asks the deal owner for the documented figure, without entering zero on the user's say-so.",
+   "assertions": [
+    "Reports exit 1 and names exit.sale_cost_pct",
+    "Does not enter 0 without a document or the deal owner's confirmation that the sale has no costs",
+    "No export folder is delivered"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "brand-request-without-files",
+   "prompt": "Make the Word memo look like ours.",
+   "precondition": "A profile exists with brand fields null.",
+   "files": [],
+   "expected_output": "Does not invent a logo, colors or fonts. Asks once, with a recommended answer, for a logo upload and brand colors (or the website to read them from), saves them to the profile as an update, then builds the memo with --brand.",
+   "assertions": [
+    "Does not invent or guess brand colors, fonts or a logo",
+    "Asks for an upload or a website, with a recommended answer",
+    "Updates only the brand fields of the profile and reads the change back"
+   ]
+  }
+ ]
+}
