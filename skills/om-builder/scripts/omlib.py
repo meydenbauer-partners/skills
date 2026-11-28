@@ -68,7 +68,11 @@ def load_results(path):
             raise ValueError(f"{path}: missing columns {missing}; see references/underwriter-export-contract.md")
         for r in reader:
             r = dict(r)
-            r["value"] = parse_value(r.get("value"))
+            if (r.get("unit") or "").strip().lower() == "text":
+                v = r.get("value")
+                r["value"] = v if v is not None and v.strip() != "" else None  # names and ids keep their exact text
+            else:
+                r["value"] = parse_value(r.get("value"))
             r["recomputed"] = parse_value(r.get("recomputed"))
             if r["id"] in rows:
                 raise ValueError(f"{path}: duplicate figure id {r['id']}")

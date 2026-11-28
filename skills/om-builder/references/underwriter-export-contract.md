@@ -34,7 +34,7 @@ Lowercase, dotted, stable across rebuilds. Common ids (use these names so the cr
 | Sale | `sale.exit_cap`, `sale.hold_years`, `sale.cost_pct`, `sale.exit_noi`, `sale.gross_value` |
 | Returns | `returns.levered_irr`, `returns.levered_equity_multiple`, `returns.average_cash_on_cash` |
 
-Units: `USD`, `USD per unit`, `USD per SF`, `USD per unit per month`, `fraction` (0.055 means 5.5%), `fraction per year`, `x`, `units`, `SF`, `years`, `year`, `text`.
+Units: `USD`, `USD per unit`, `USD per SF`, `USD per unit per month`, `fraction` (0.055 means 5.5%), `fraction per year`, `x`, `units`, `SF`, `years`, `year`, `text`. A `text` value is read back exactly as written, so a name like `2026` or an id like `02108` keeps its digits and leading zeros.
 
 ## What the results file must cover
 
